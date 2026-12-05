@@ -6,6 +6,30 @@
         <link rel="icon" type="image/x-icon" href="media/icon.ico">
         <link rel="stylesheet" href="style.css">
         <script defer src="app.js"></script>
+        <style>
+            #footer__map {
+                position: absolute;
+                z-index: 9;
+                background-color: #f1f1f1;
+                border: 1px solid #d3d3d3;
+                text-align: center;
+            }
+
+            #footer__map, #footer__map-drag {
+                cursor: move;
+            }
+
+            img {
+                width: 100px;
+            }
+
+            #footer__map-drag {
+                padding: 10px;
+                z-index: 10;
+                background-color: #2196F3;
+                color: #fff;
+            }
+        </style>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
@@ -65,28 +89,48 @@
                 <h3 class="footer__follow-us">
                     Follow us
                 </h3>
-                <a class="footer__fb-link" href="https://www.facebook.com/ChefAfoodtrays" target="_blank" rel="noopener">
-                    Facebook page: <img class="footer__link-pic" src="media/facebook.png" alt="">
-                </a>
-                <a class="footer__ig-link" href="https://www.instagram.com/chefa.beam" target="_blank" rel="noopener">
-                    Instagram page: <img class="footer__link-pic" src="media/instagram.png" alt="">
-                </a>
+                <ul>
+                    <li>
+                        <a class="footer__fb-link" href="https://www.facebook.com/ChefAfoodtrays" target="_blank" rel="noopener">
+                            Facebook page: <img class="footer__link-pic" src="media/facebook.png" alt="">
+                        </a>
+                    </li>
+                    <li>
+                        <a class="footer__ig-link" href="https://www.instagram.com/chefa.beam" target="_blank" rel="noopener">
+                            Instagram page: <img class="footer__link-pic" src="media/instagram.png" alt="">
+                        </a>
+                    </li>
+                </ul>
+
+                <br>
+
                 <h3 class="footer__contact-us">
                     Contact us
                 </h3>
-                <h4 class="footer__contact-no">
-                    Contact No.: <span>+63 916 427 5197</span>
-                </h4>
-                <h4 class="footer__email">
-                    Email: <span>chefa@gmail.com</span>
-                </h4>
+                <ul>
+                    <li>
+                        <h4 class="footer__contact-no">
+                            Contact No.: <span>+63 916 427 5197</span>
+                        </h4>
+                    </li>
+                    <li>
+                        <h4 class="footer__email">
+                            Email: <span>chefa@gmail.com</span>
+                        </h4>
+                    </li>
+                </ul>
             </div>
             <div class="footer__brand">
                 <img class="footer__logo" src="media/icon.png" alt="">
                 <img class="footer__name" src="media/name-no-bg.png" alt="">
+                &copy; 2026
             </div>
             <div class="footer__nav">
-                
+                <h3 class="footer__follow-us">
+                    Follow us
+                </h3>
+                <br>
+                <img src="media/map.png" alt="">
             </div>
         </footer>
 

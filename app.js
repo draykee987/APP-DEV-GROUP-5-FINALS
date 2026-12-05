@@ -104,6 +104,83 @@ window.addEventListener("scroll", function()
 });
 
 
+
+
+
+
+
+
+
+//Make the DIV element draggagle:
+dragElement(document.getElementById("footer__map"), document.querySelector(".footer__nav"));
+
+function dragElement(elmnt, footer__nav) {
+    var pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+    if (document.getElementById(elmnt.id + "header")) {
+        /* if present, the header is where you move the DIV from:*/
+        document.getElementById(elmnt.id + "header").onmousedown = dragMouseDown;
+    } else {
+        /* otherwise, move the DIV from anywhere inside the DIV:*/
+        elmnt.onmousedown = dragMouseDown;
+    }
+
+    function dragMouseDown(e) {
+        e = e || window.event;
+        e.preventDefault();
+        // get the mouse cursor position at startup:
+        pos3 = e.clientX;
+        pos4 = e.clientY;
+        document.onmouseup = closeDragElement;
+        // call a function whenever the cursor moves:
+        document.onmousemove = elementDrag;
+    }
+
+    function elementDrag(e) {
+        e = e || window.event;
+        e.preventDefault();
+        // calculate the new cursor position:
+        pos1 = pos3 - e.clientX;
+        pos2 = pos4 - e.clientY;
+        pos3 = e.clientX;
+        pos4 = e.clientY;
+        // set the element's new position:
+        elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+        elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+        
+        footer__nav.style.top = (footer__nav.offsetTop) + "px";
+        footer__nav.style.left = (footer__nav.offsetLeft) + "px";
+
+        console.log("div top: " + footer__nav.style.top);
+        console.log("element top: " + elmnt.style.top);
+        // console.log("left: " + footer__nav.getBoundingClientRect().left);
+        // console.log("bottom: " + footer__nav.getBoundingClientRect().bottom);
+        // console.log("right: " + footer__nav.getBoundingClientRect().right);
+        
+        if(elmnt.style.top <= footer__nav.style.top) {
+            elmnt.style.top = footer__nav.style.top;
+        }
+        if(elmnt.style.left <= footer__nav.style.left) {
+            elmnt.style.left = footer__nav.style.left;
+        }
+        if(elmnt.style.bottom <= footer__nav.style.bottom) {
+            elmnt.style.bottom = footer__nav.style.bottom;
+        }
+        if(elmnt.style.right <= footer__nav.style.right) {
+            elmnt.style.right = footer__nav.style.right;
+        }
+    }
+
+    function closeDragElement() {
+        /* stop moving when mouse button is released:*/
+        document.onmouseup = null;
+        document.onmousemove = null;
+    }
+
+}
+
+
+
+
 /* ---------- SIGN-IN CODE ---------- */
 
 
