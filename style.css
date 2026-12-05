@@ -177,12 +177,9 @@ footer a {
     margin: 0;
 }
 
-.footer__follow-us {
-    padding: 
-}
-
 .footer__link-pic {
-    width: 100%;
+    height: 18px;
+    width: 18px;
 }
 
 .footer__fb-link, .footer__ig-link {
@@ -223,7 +220,9 @@ footer a {
     justify-self: center;
 }
 
-
+.footer__map {
+    height: 50px;
+}
 
 
 
@@ -375,12 +374,14 @@ footer a {
 }
 
 /* ---------- HOME ---------- */
-/* CAROUSEL */
 
 .introduction__paragraph {
+    justify-content: center;
     padding: 20%;
     height: auto;
 }
+
+/* CAROUSEL */
 
 #carousel {
     margin: 0;
