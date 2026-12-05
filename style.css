@@ -11,6 +11,8 @@ body {
     flex-direction: column;
     unicode-bidi: isolate;
     font-family: Arial, Helvetica, sans-serif;
+    /* min-height: 200vh;
+    top: 0; */
 }
 
 button, a {
@@ -203,7 +205,8 @@ footer a {
 .footer__nav {
     grid-column-start: 3;
     grid-column-end: 4;
-    
+    width: auto;
+
 }
 
 .footer__logo {
@@ -373,6 +376,11 @@ footer a {
 
 /* ---------- HOME ---------- */
 /* CAROUSEL */
+
+.introduction__paragraph {
+    padding: 20%;
+    height: auto;
+}
 
 #carousel {
     margin: 0;
@@ -811,4 +819,12 @@ footer a {
 
 .input_group input:focus {
     border-color: #137535;
+}
+
+/* ---------- ABOUT US ---------- */
+
+.about-chefa {
+    padding: 5%;
+    font-size: 1.1em;
+    text-align: justify;
 }

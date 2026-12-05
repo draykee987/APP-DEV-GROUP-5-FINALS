@@ -189,14 +189,11 @@ function dragElement(elmnt, footer__nav) {
 
 
 
-/* ---------- INDEX CODE ---------- */
+/* ---------- HOME CODE ---------- */
+// CAROUSEL
 
 for (let i = 0; i < slides.length; i++) {
     slides[i].style.left = i * slideWidth + "px";
-}
-
-for (let i = 0; i < slides.length - 1; i++) {
-    // dotsNav.innerHTML = 
 }
 
 function getIndex(i) {
