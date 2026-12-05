@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <title>Login to your account</title>
+        <link rel="icon" type="image/x-icon" href="media/icon.ico">
+        <link rel="stylesheet" href="style.css">
+        <style>
+            body {
+                background-image: url("media/login-bg.jpg");
+
+                background-repeat: no-repeat;
+                background-attachment: fixed;
+                background-position: right;
+                align-items: center;
+                height: 100vh;
+
+                -moz-background-size: cover;
+                -webkit-background-size: cover;
+                -o-background-size: cover;
+                background-size: cover;
+            }
+        </style>
+        <script defer src="app.js"></script>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+
+    <body>
+
+        <div class="logsignin">
+            <img src="media/logo.png" class="logsignin__logo" alt="">
+            <img src="media/name.png" class="logsignin__name" alt="">
+        </div>
+
+        <div class="form-container">
+            <form class="login">
+                <h2>Login</h2>
+                <h5>Welcome back! Please log in to continue</h5>
+                
+                <label for="exampleInputEmail1">Email address</label>
+                <input type="email" class="login__form-control" id="exampleInputEmail1" placeholder="example@gmail.com" required>
+            
+                <label for="exampleInputPassword1">Password</label>
+                <input type="password" class="login__form-control" id="exampleInputPassword1" required>
+               
+                <button type="submit" class="login__btn btn-primary">Submit</button>
+                
+                <span class="no-account">Don't have an account? <a href="sign-in.html">Create one</a></span>
+            </form>
+        </div>
+
+    </body>
+</html>
