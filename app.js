@@ -1,8 +1,8 @@
 /* ========== VARIABLES ========== */
 // UNIVERSAL VARIABLES
-var logo = document.querySelector(".header__logo");
-var nameLogo = document.querySelector(".header__name");
-var pageHeader = document.querySelector(".header");
+const logo = document.querySelector(".header__logo");
+const nameLogo = document.querySelector(".header__name");
+const pageHeader = document.getElementsByClassName("header-class");
 
 // SIGN-IN VARIABLES
 const signIn = document.querySelector(".sign-in__btn");
@@ -23,7 +23,6 @@ const slideWidth = slides[0].getBoundingClientRect().width;
 const subButton = document.querySelector(".dishes__order--sub");
 const addButton = document.querySelector(".dishes__order--add");
 
-console.log(70 + "px")
 
 
 /*-------MODAL CODE-------*/
@@ -42,7 +41,7 @@ accountBtn.addEventListener("click", function() {
     authModal.classList.add("is-open");
 });
 
-closeBtn.onclick = () => authModal.classList.remove("is-open");
+// closeBtn.onclick = () => authModal.classList.remove("is-open");
 authModal.onclick = (e) => {
     if (e.target === authModal) authModal.classList.remove("is-open");
 };
@@ -83,8 +82,8 @@ document.getElementById("signupForm").onsubmit = (e) => {
 /* ---------- UNIVERSAL CODE ---------- */
 
 function changedWidthAndOpacity() {
-    var scroll = pageHeader.pageYOffset;
-    var value = Math.min(100 - scroll);    
+    var scroll = window.pageYOffset;
+    var value = Math.min(100 - scroll);
     
     if(window.pageYOffset < 70){
         logo.style.width = value + "%";
@@ -92,15 +91,23 @@ function changedWidthAndOpacity() {
             pageHeader.style.background = "rgba(255, 255, 255, " + value/100 + ")";
         }
     }
-
+    
     if((value/100) >= 0 && (value/100) <= 1){
         nameLogo.style.opacity = value/100;
     }
+    
 }
 
 window.addEventListener("scroll", function() 
 {
     requestAnimationFrame(changedWidthAndOpacity)
+    // console.log("it's working with scroll");
+});
+
+window.addEventListener("mousemove", function() 
+{
+    requestAnimationFrame(changedWidthAndOpacity)
+    // console.log("it's working with mouse move");
 });
 
 
