@@ -462,6 +462,10 @@ footer a {
 /* AFTER CAROUSEL */
 
 #dishes {
+    justify-content: center;
+}
+
+.dishes {
     margin: 0;
     padding: 0;
     width: 100vw;
@@ -471,19 +475,19 @@ footer a {
     flex-direction: column;
 }
 
-#dishes > section {
+.dishes > section {
     width: 100%
 }
 
-#dishes h2, #dishes h4 {
+.dishes h2, .dishes h4 {
     text-align: center;
 }
 
-#dishes h2 {
+.dishes h2 {
     margin-bottom: 0px;
 }
 
-#dishes h4 {
+.dishes h4 {
     margin-top: 0px;
 }
 
