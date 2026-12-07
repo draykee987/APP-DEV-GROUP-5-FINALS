@@ -6,6 +6,7 @@
         <link rel="icon" type="image/x-icon" href="media/icon.ico">
         <link rel="stylesheet" href="style.css">
         <script src="app.js" defer></script>
+        
         <style>
             #footer__map {
                 position: absolute;
@@ -239,5 +240,105 @@
             </div>
         </div>
 
+
+        <script>
+            const track = document.querySelector(".carousel__track");
+            const slides = Array.from(track.children);
+            const dotsNav = document.querySelector(".carousel__nav")
+            const dots = Array.from(dotsNav.children);
+            const leftCarousel = document.querySelector(".carousel__button--left");
+            const rightCarousel = document.querySelector(".carousel__button--right");
+            const slideWidth = slides[0].getBoundingClientRect().width;
+            // CAROUSEL
+
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.left = i * slideWidth + "px";
+            }
+
+            function getIndex(i) {
+                return Math.abs(i % slides.length);
+            }
+
+
+            function getPrevSlide(currentSlide) {
+                let i = 0;
+                for(; i < slides.length; i++){
+                    if(slides[i] === currentSlide) {
+                        break
+                    }
+                }
+                return getIndex(i + (slides.length - 1));
+            }
+
+            function getNextSlide(currentSlide) {
+                let i = 0;
+                for(; i < slides.length; i++){
+                    if(slides[i] === currentSlide) {
+                        break
+                    }
+                }
+                return getIndex(i + 1);
+            }
+
+            function getPrevDot(currentSlide) {
+                let i = 0;
+                for(; i < dots.length; i++){
+                    if(dots[i] === currentSlide) {
+                        break
+                    }
+                }
+                return getIndex(i + (dots.length - 1));
+            }
+
+            function getNextDot(currentSlide) {
+                let i = 0;
+                for(; i < dots.length; i++){
+                    if(dots[i] === currentSlide) {
+                        break
+                    }
+                }
+                return getIndex(i + 1);
+            }
+
+            leftCarousel.addEventListener("click", function() {
+                const currentSlide = track.querySelector(".current-slide");
+                const prevSlide = slides[getPrevSlide(currentSlide)]
+                const amountToMove =  prevSlide.style.left;
+                
+                const currentDot = dotsNav.querySelector(".current-slide");
+                const prevDot = dots[getPrevDot(currentDot)]
+                
+                console.log(getPrevSlide(currentSlide))
+
+                // move
+                track.style.transform = "translateX(-" + amountToMove + ")";
+                currentDot.style.background = "rgba(0, 0, 0, 0.3)";
+                prevDot.style.background = "rgba(0, 0, 0, 0.75)";
+
+                prevDot.classList.add("current-slide");
+                currentDot.classList.remove("current-slide");
+                prevSlide.classList.add("current-slide");
+                currentSlide.classList.remove("current-slide");
+                });
+
+            rightCarousel.addEventListener("click", function() {
+                const currentSlide = track.querySelector(".current-slide");
+                const nextSlide = slides[getNextSlide(currentSlide)]
+                const amountToMove =  nextSlide.style.left;
+                
+                const currentDot = dotsNav.querySelector(".current-slide");
+                const nextDot = dots[getNextDot(currentDot)]
+                
+                // move
+                track.style.transform = "translateX(-" + amountToMove + ")";
+                currentDot.style.background = "rgba(0, 0, 0, 0.3)";
+                nextDot.style.background = "rgba(0, 0, 0, 0.75)";
+
+                nextDot.classList.add("current-slide");
+                currentDot.classList.remove("current-slide");
+                nextSlide.classList.add("current-slide");
+                currentSlide.classList.remove("current-slide");
+            });
+        </script>
     </body>
 </html>
