@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <title>Cart</title>
+</head>
+
+<body class="cart-body">
+    <header class="header">
+    <img class="header__logo" src="media/logo.png" alt="Chef A Logo">
+    <img class="header__name" src="media/name.png" alt="Chef A">
+    
+    <div class="header__padding1"></div>
+
+    <a class="header__home" href="home.html">Home</a>
+    <a class="header__store" href="store.html">Store</a>
+    <a class="header__about-us" href="about.html">About Us</a>
+    <a class="header__contact-us" href="#">Contact Us</a>
+    
+    <div class="header__padding2">
+        <a href="cart.html" id="cartBtn" class="header__cart-link" title="View Cart">
+            <svg class="header__cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+        </a>
+        <a id="accountBtn">
+            <img src="media/account.jpg" class="header__account" alt="Account">
+        </a>
+    </div>
+</header>
+    
+    <main class="checkout-page">
+        <!-- ========== VIEW 1: CART / REVIEW ORDER ========== -->
+        <section id="cartReviewView" class="checkout-view active">
+            <h1 class="checkout-title">Review and place your order</h1>
+
+            <div class="checkout-grid">
+                <!-- Left Column -->
+                <div class="checkout-left">
+                    <!-- Delivery Address Card -->
+                    <div class="checkout-card">
+                        <div class="card-header">
+                            <h2>Delivery address</h2>
+                            <button type="button" id="editAddressBtn" class="card-action-btn">Change</button>
+                        </div>
+
+                        <div id="addressDisplay" class="card-details">
+                            <p id="addrLine1">123 St. Espana, Manila</p>
+                            <p id="addrLine2">Dapitan</p>
+                            <p id="addrLine3">Floor 123</p>
+                        </div>
+
+                        <div id="addressEditForm" class="inline-edit-form hidden">
+                            <input type="text" id="inputAddr1" value="123 St. Espana, Manila" placeholder="Street address">
+                            <input type="text" id="inputAddr2" value="Dapitan" placeholder="Barangay / Area">
+                            <input type="text" id="inputAddr3" value="Floor 123" placeholder="Unit / Floor">
+                            <button type="button" id="saveAddressBtn" class="btn-save-inline">Save</button>
+                        </div>
+
+                        <label for="deliveryNotes" class="notes-label">Note to rider:</label>
+                        <textarea id="deliveryNotes" class="delivery-notes" rows="3" placeholder="Near UST..."></textarea>
+                    </div>
+
+                    <!-- Personal Details Card -->
+                    <div class="checkout-card">
+                        <div class="card-header">
+                            <h2>Personal details</h2>
+                            <button type="button" id="editDetailsBtn" class="card-action-btn">Edit</button>
+                        </div>
+
+                        <div id="detailsDisplay" class="card-details">
+                            <p id="custName" class="detail-strong">Juan dela Cruz</p>
+                            <p id="custEmail">juandelacruz@gmail.com</p>
+                            <p id="custPhone">+63 1234567890</p>
+                        </div>
+
+                        <div id="detailsEditForm" class="inline-edit-form hidden">
+                            <input type="text" id="inputCustName" value="Juan dela Cruz" placeholder="Full Name">
+                            <input type="email" id="inputCustEmail" value="juandelacruz@gmail.com" placeholder="Email">
+                            <input type="tel" id="inputCustPhone" value="+63 1234567890" placeholder="Phone Number">
+                            <button type="button" id="saveDetailsBtn" class="btn-save-inline">Save</button>
+                        </div>
+                    </div>
+
+                    <!-- Payment Card -->
+                    <div class="checkout-card">
+                        <div class="card-header">
+                            <h2>Payment</h2>
+                        </div>
+
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="Cash On Delivery" checked>
+                                <span class="payment-badge badge-cod">COD</span>
+                                <span class="payment-label">Cash On Delivery</span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="GCash / PayMaya">
+                                <span class="payment-badge badge-gcash">G</span>
+                                <span class="payment-label">Gcash / PayMaya</span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="Credit / Debit Card">
+                                <span class="payment-badge badge-card">CARD</span>
+                                <span class="payment-label">Credit / Debit Card</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Order Summary -->
+                <div class="checkout-right">
+                    <div class="checkout-card summary-card">
+                        <h2>Order Summary</h2>
+                        <p class="branch-name">Chef A - Sta. Lucia</p>
+
+                        <div id="orderItemsList" class="summary-items">
+                            <div class="summary-row" data-price="225">
+                                <span>1 x Truffle Pasta</span>
+                                <strong>&#8369;225.00</strong>
+                            </div>
+                            <div class="summary-row" data-price="185">
+                                <span>1 x Bacon Mac &amp; Cheese</span>
+                                <strong>&#8369;185.00</strong>
+                            </div>
+                        </div>
+
+                        <a href="store.html" class="add-more-link">+ Add more items</a>
+
+                        <hr class="summary-divider">
+
+                        <div class="summary-totals">
+                            <div class="summary-row muted">
+                                <span>Subtotal</span>
+                                <strong id="summarySubtotal">&#8369;410.00</strong>
+                            </div>
+                            <div class="summary-row muted">
+                                <span>Delivery Fee</span>
+                                <strong id="summaryDeliveryFee">&#8369;50.00</strong>
+                            </div>
+                            <div class="summary-row total-row">
+                                <span>Total</span>
+                                <strong id="summaryTotal">&#8369;460.00</strong>
+                            </div>
+                        </div>
+
+                        <button type="button" id="placeOrderBtn" class="btn-checkout-green">Place Order</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Banner -->
+            <div class="craving-banner">
+                <strong>Craving more?</strong> Go back to <a href="store.html">[Order]</a> to add delicious specials!
+            </div>
+        </section>
+
+        <!-- ========== VIEW 2: ORDER SUCCESSFUL ========== -->
+        <section id="orderSuccessView" class="checkout-view">
+            <div class="success-container">
+                <div class="success-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+
+                <h1 class="success-title">Order Successful!</h1>
+
+                <div class="receipt-card">
+                    <div class="receipt-row">
+                        <span class="receipt-label">Receipt Number:</span>
+                        <span id="receiptNumber" class="receipt-value">SREIFS -M347SR</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span class="receipt-label">Amount Paid:</span>
+                        <span id="receiptAmount" class="receipt-value">&#8369;460.00</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span class="receipt-label">Payment Method:</span>
+                        <span id="receiptPayment" class="receipt-value">GCash</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span class="receipt-label">Date &amp; Time:</span>
+                        <span id="receiptDate" class="receipt-value">Dec 1, 2026</span>
+                    </div>
+                </div>
+
+                <a href="home.html" class="btn-checkout-green btn-main-menu">Back to Main Menu</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login/SignUp Popup Modal (Same as home.html) -->
+    <div id="authModal" class="auth_modal_display">
+        <div class="auth_modal_card">
+            <button id="closeAuthModal" class="auth_close_btn">&times;</button>
+
+            <div class="auth_left_modal">
+                <div class="image_box">
+                    <img src="media/logo.png" alt="Chef A Logo" class="ChefA_logo">
+                </div>
+                <div class="tagline">
+                    <span class="tagline-text">San Juan's Favorite Specials</span>
+                </div>
+                <h3 class="headline">Sign up today to order your first order!</h3>
+                <p class="sub_headline">Save your delivery address, track orders, and unlock Chef A's special deals.</p>
+            </div>
+
+            <div class="auth_right_modal">
+                <div id="authWelcomeView" class="auth_view active">
+                    <h2 class="auth_title">Welcome!</h2>
+                    <p class="auth_subtitle">Sign up or log in to continue!</p>
+                    <div class="auth_actions">
+                        <button type="button" id="showLoginBtn" class="btn_primary">Log in</button>
+                        <button type="button" id="showSignupBtn" class="btn_outline">Sign up</button>
+                    </div>
+                    <p class="auth_terms">
+                        By signing up, you agree to our <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>.
+                    </p>
+                </div>
+
+                <div id="authLoginView" class="auth_view">
+                    <button type="button" class="btn_back" data-target="authWelcomeView">&larr; Back</button>
+                    <h2 class="auth_title">Log in</h2>
+                    <p class="auth_subtitle">Enter your Chef A account details</p>
+                    <form id="loginForm" class="auth_form">
+                        <div class="input_group">
+                            <label for="loginEmail">Email address</label>
+                            <input type="email" id="loginEmail" placeholder="juandelacruz@gmail.com" required>
+                        </div>
+                        <div class="input_group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn_primary">Log in</button>
+                    </form>
+                </div>
+
+                <div id="authSignupView" class="auth_view">
+                    <button type="button" class="btn_back" data-target="authWelcomeView">&larr; Back</button>
+                    <h2 class="auth_title">Create account</h2>
+                    <p class="auth_subtitle">Join Chef A to order faster</p>
+                    <form id="signupForm" class="auth_form">
+                        <div class="input_group">
+                            <label for="signupName">Full name</label>
+                            <input type="text" id="signupName" placeholder="Juan dela Cruz" required>
+                        </div>
+                        <div class="input_group">
+                            <label for="signupEmail">Email address</label>
+                            <input type="email" id="signupEmail" placeholder="juandelacruz@gmail.com" required>
+                        </div>
+                        <div class="input_group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" placeholder="Create a password" minlength="6" required>
+                        </div>
+                        <button type="submit" class="btn_primary">Sign up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
