@@ -16,6 +16,10 @@ body {
     top: 0; */
 }
 
+h1, h2, h3, h4, h5, h6 {
+    place-items: center;
+}
+
 button, a {
     cursor: pointer;
 }
@@ -482,19 +486,22 @@ footer a {
     width: 100%
 }
 
-.dishes h2, .dishes h4 {
+.dishes h1, .dishes h2 {
     text-align: center;
 }
 
-.dishes h2 {
+.dishes h1 {
     margin-bottom: 0px;
     font-size: 2em;
     background: green;
     padding: 10px;
 }
 
-.dishes h4 {
+.dishes h2 {
     margin-top: 0px;
+    background: rgba(255, 255, 255, 0.3);
+    height: 70px;
+    text-align: middle;
 }
 
 .dishes__list {
