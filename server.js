@@ -15,7 +15,7 @@ const db = mysql.createPool({
     host: "localhost",
     port: 3310,
     user: "root",
-    password: "@Akosikarlos123",
+    password: "MySQLPassword",
     database: "CHEF_A"
 });
 
