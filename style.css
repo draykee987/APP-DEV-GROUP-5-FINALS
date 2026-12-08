@@ -1,5 +1,6 @@
 :root {
   --one-third-vw: calc(100vw / 3);
+  --one-third-perc: calc(100% / 3);
 }
 
 /* ---------- UNIVERSAL ---------- */
@@ -594,13 +595,23 @@ footer a {
     height: 70px;
     margin: 2vw;
     display: grid;
-    grid-template-columns: repeat(var(--one-third-vw), 3);
+    grid-template-columns: repeat(var(--one-third-perc), 3);
     background: green;
     position: sticky;
     bottom: 15px;
     border-radius: 7px;
     padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
 }
+
+.cart.has-order {
+    opacity: 1;
+    visibility: visible;
+}
+
+
 
 .cart__label{
     grid-column-start: 1;

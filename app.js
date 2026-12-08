@@ -10,12 +10,14 @@ const signIn = document.querySelector(".sign-in__btn");
 // LOGIN VARIABLES
 const login = document.querySelector(".login__btn");
 
-
-/*------- MODAL CODE -------*/
+// MODAL 
 const accountBtn = document.getElementById("accountBtn");
 const authModal = document.getElementById("authModal");
 const closeBtn = document.getElementById("closeAuthModal");
 const views = document.querySelectorAll(".auth_view");
+
+
+/*------- MODAL CODE -------*/
 
 function showView(id) {
     views.forEach(view => view.classList.remove("active"));
