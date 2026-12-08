@@ -29,7 +29,7 @@ accountBtn.addEventListener("click", function() {
     authModal.classList.add("is-open");
 });
 
-// closeBtn.onclick = () => authModal.classList.remove("is-open");
+closeBtn.onclick = () => authModal.classList.remove("is-open");
 authModal.onclick = (e) => {
     if (e.target === authModal) authModal.classList.remove("is-open");
 };

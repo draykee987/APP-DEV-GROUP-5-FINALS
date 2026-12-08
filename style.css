@@ -611,8 +611,6 @@ footer a {
     visibility: visible;
 }
 
-
-
 .cart__label{
     grid-column-start: 1;
     text-decoration: bold;
@@ -630,6 +628,7 @@ footer a {
 }
 
 
+/* CART INTERFACE */
 
 
 
@@ -666,7 +665,7 @@ footer a {
     font-weight: bold;
 }
 
-.auth_modal_display {
+.auth_modal_display, .cart-interface{
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.55);

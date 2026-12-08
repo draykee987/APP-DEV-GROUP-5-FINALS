@@ -847,8 +847,14 @@
 
 
         <div class="cart-interface">
-            
+            <div class="cart-interface-card">
+
+            </div>
         </div>
+
+
+
+
 
         <!-- Login/SignUp Popup Modal -->
         <div id="authModal" class="auth_modal_display">
@@ -858,7 +864,7 @@
             <!-- Left Side of Modal -->
             <div class="auth_left_modal">
                 <div class="image_box">
-                    <img src="logo.png" alt="Chef A Logo" class="ChefA_logo">
+                    <img src="media/logo.png" alt="Chef A Logo" class="ChefA_logo">
                 </div>
 
                 <div class="tagline">
@@ -940,14 +946,17 @@
             const subButton = document.querySelector(".dishes__order--sub");
             const addButton = document.querySelector(".dishes__order--add");
             const price = document.querySelector(".dishes__price").value;
+            const addToCart = document.querySelector(".dishes__add-to-cart");
             const cart = document.querySelector(".cart");
-
+            
             // Arrays
             const subButtons = [...document.querySelectorAll(".dishes__order--sub")];
             const addButtons = [...document.querySelectorAll(".dishes__order--add")];
             const valuesInput = [...document.querySelectorAll(".dishes__amount-value")];
             const prices = [...document.querySelectorAll(".dishes__price")];
             const dishesList = [...document.querySelectorAll(".dishes__dish")];
+            const dishNames = [...document.querySelectorAll(".dishes__name")];
+            const addToCarts = [...document.querySelector(".dishes__add-to-cart")];
 
 
             // document.querySelectorAll('.number-input').forEach(meal => {
@@ -973,43 +982,78 @@
             for(let i = 0; i < dishesList.length; i++) {
                 dishesList[i].classList.add("dish" + i);
                 valuesInput[i].classList.add("group-in-dish" + i);
-                prices[i].classList.add("group-in-dish" + i);
-                subButtons[i].setAttribute( "onClick", "subQuantity(group-in-dish" + i + ")" );
-                addButtons[i].setAttribute( "onClick", "addQuantity(group-in-dish" + i + ")" );
+                prices[i].classList.add("group-in-dish-price" + i);
+                addToCarts[i].classList.add("group-in-dish-add-to-cart" + i);
+                dishNames[i].classList.add("group-in-dish-name" + i)
+                
+                subButtons[i].setAttribute("onClick", "subQuantity('.group-in-dish" + i + "')" );
+                addButtons[i].setAttribute("onClick", "addQuantity('.group-in-dish" + i + "')" );
+
+                addToCarts[i].setAttribute("onClick", "addToCart('.group-in-dish-name" + i + "', 'group-in-dish-price" + i + "')" );
             }
 
-            // function checkAllQuantity() {
-            //     let sum = 0;
-            //     for (let i = 0; i < valuesInput.length; i++) {
-            //         sum += valueInput[i];
-            //     }
-            //     return(sum = true);
-            // }
-
             function subQuantity(groupInDish) {
-                let currentValueInput = valueInput.classList.contains(groupInDish);
-                if (Number(currentValueInput) > 0) {
-                    currentValueInput --;
+                let currentValueInput = document.querySelector(groupInDish);
+                if (Number(currentValueInput.value) <= 0) {
+                    currentValueInput.value = 0;
                 } else {
-                    currentValueInput = 0;
+                    currentValueInput.value --;
                 };
-                
-                if(!checkAllQuantity) {
-                    cart.classList.remove("has-order");
-                }
             };
 
             function addQuantity(groupInDish) {
-                let currentValueInput = valueInput.classList.contains(groupInDish);
-                if (Number(currentValueInput) > 0) {
-                    currentValueInput ++;
+                let currentValueInput = document.querySelector(groupInDish);
+                if (Number(currentValueInput) < 0) {
+                    currentValueInput.value = 1;
                 } else {
-                    currentValueInput = 1;
+                    currentValueInput.value ++;
                 }
 
                 cart.classList.add("has-order");
             };
 
+            function addToCartFunction(dish, price) {
+
+            }
+
+
+            // const accountBtn = document.getElementById("accountBtn");
+            // const authModal = document.getElementById("authModal");
+            // const closeBtn = document.getElementById("closeAuthModal");
+            // const views = document.querySelectorAll(".auth_view");
+
+            // function showView(id) {
+            //     views.forEach(view => view.classList.remove("active"));
+            //     document.getElementById(id).classList.add("active");
+            // }
+
+            // accountBtn.addEventListener("click", function() {
+            //     showView("authWelcomeView");
+            //     authModal.classList.add("is-open");
+            // });
+
+            // closeBtn.onclick = () => authModal.classList.remove("is-open");
+            // authModal.onclick = (e) => {
+            //     if (e.target === authModal) authModal.classList.remove("is-open");
+            // };
+
+            // document.getElementById("showLoginBtn").onclick = () => showView("authLoginView");
+            // document.getElementById("showSignupBtn").onclick = () => showView("authSignupView");
+            // document.querySelectorAll(".btn_back").forEach(btn => {
+            //     btn.onclick = () => showView("authWelcomeView");
+            // });
+
+            // document.getElementById("loginForm").onsubmit = (e) => {
+            //     e.preventDefault();
+            //     alert("Logged in!");
+            //     authModal.classList.remove("is-open");
+            // };
+
+            // document.getElementById("signupForm").onsubmit = (e) => {
+            //     e.preventDefault();
+            //     alert("Account created!");
+            //     authModal.classList.remove("is-open");
+            // };
 
 
         </script>
