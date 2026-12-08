@@ -854,16 +854,7 @@
                 <h1>
                     Cart
                 </h1>
-                <ul id="order-list"> 
-                    <li class="order order0">
-                        <img src="media/food-png/calamares.png" alt="">
-                        Calamares
-                        ₱185
-                        &times;
-                        3
-                        =
-                        ₱555
-                    </li>
+                <ul id="order-list">
                 </ul>
             </div>
         </div>
@@ -1054,29 +1045,42 @@
                     displayTotal.innerText = sumTotal;
 
                     currentValueInput.value = 0;
-
-
-
-                    // add orders in order list
                 }
             }
 
             // view cart functionality
             viewCartBtn.addEventListener ("click", function() {
                 cartInterface.classList.add("is-open");
+                renderOrders();
             });
-
+            
+            
             cartInterface.onclick = (e) => {
-                if (e.target === cartInterface) cartInterface.classList.remove("is-open");
-            };
+                cartInterface.classList.remove("is-open");
+            }
 
             function renderOrders() {
                 orderList.innerHTML = '';
                 for (let i = 0; i < currentCartMeals.length; i++) {
                     let li = document.createElement('li');
-                    li.innerHTML = currentCartMeals[i] +' <button onclick="removeTask(' + i + ')">Remove</button><input type="checkbox" class="checkMe" onclick="check(' + i + ')">Mark as Done ';
-                    list.appendChild(li);
+                    li.classList.add('order');
+                    li.classList.add('order' + i);
+                    li.innerHTML = 
+                        '<img src="' + imageList[i] + '" alt="">'
+                        + '<h2 class="order__name">' + currentCartMeals[i] + '</h2>'
+                        + '<h3 class="order__price">₱' + currentCartPrices[i] + '</h3>'
+                        + '<h3 class="order__multiply">&times;</h3>'
+                        + '<h3 class="order__amount">' + currentCartQuantity[i] + '</h3>'
+                        + '<h3 class="order__equals">=</h3>'
+                        + '<h3 class="order__total">₱' + (currentCartQuantity[i] * currentCartPrices[i]) + '</h3>'
+                        + '<button class="order__remove"></button>'
+                    orderList.appendChild(li);
                 }
+            };
+
+            function removeTask(index) {
+                tasks.splice(index, 1);
+                renderTasks();
             };
 
             // const accountBtn = document.getElementById("accountBtn");
