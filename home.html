@@ -1,186 +1,167 @@
 <!DOCTYPE html>
-
 <html lang="en">
     <head>
         <title>Home</title>
         <link rel="icon" type="image/x-icon" href="media/icon.ico">
         <link rel="stylesheet" href="style.css">
         <script src="app.js" defer></script>
-        
-        <style>
-            #footer__map {
-                position: absolute;
-                z-index: 9;
-                background-color: #f1f1f1;
-                border: 1px solid #d3d3d3;
-                text-align: center;
-            }
-
-            #footer__map, #footer__map-drag {
-                cursor: move;
-            }
-
-            img {
-                width: 100px;
-            }
-
-            #footer__map-drag {
-                padding: 10px;
-                z-index: 10;
-                background-color: #2196F3;
-                color: #fff;
-            }
-        </style>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
 
-    <body>
-        <header class="header-class">
-            <img class="header__logo" src="media/logo.png" alt="">
-            <img class="header__name" src="media/name.png" alt="">
-            
+    <!-- Header -->
+    <body class="home-body">
+        <header class="header">
+            <img class="header__logo" src="media/logo.png" alt="Chef A Logo">
+            <img class="header__name" src="media/name.png" alt="Chef A">
+    
             <div class="header__padding1"></div>
 
-            <a class="header__home current-page" href="home.html">Home</a>
+            <a class="header__home" href="home.html">Home</a>
             <a class="header__store" href="store.html">Store</a>
             <a class="header__about-us" href="about.html">About Us</a>
-            <a class="header__contact-us" href="contactus.html">Contact Us</a>
-            
-            <div class="header__padding2"> 
-                <a id="accountBtn" >
+            <a class="header__contact-us" href="#">Contact Us</a>
+    
+            <div class="header__padding2">
+                <a href="cart.html" id="cartBtn" class="header__cart-link" title="View Cart">
+                    <svg class="header__cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                </a>
+                <a id="accountBtn">
                     <img src="media/account.jpg" class="header__account" alt="Account">
                 </a>
             </div>
-
         </header>
-        
-        <div id="carousel">
 
-            <button class="carousel__button carousel__button--left">&lt;</button>
+        <main class="home-main">
+            <section class="home-hero">
+                <!-- CAROUSEL -->
+                <div id="carousel" class="hero-carousel">
+                    <button class="carousel__button carousel__button--left">&lt;</button>
 
-            <div class="carousel__track-container">
-                <ul class="carousel__track">
-                    <li class="carousel__slide current-slide">
-                        <img class="carousel__image" src="media/6.png" alt="">
-                    </li>
-                    <li class="carousel__slide">
-                        <img class="carousel__image" src="media/7.png" alt="">
-                    </li>
-                    <li class="carousel__slide">
-                        <img class="carousel__image" src="media/8.png" alt="">
-                    </li>
-                </ul>
+                    <div class="carousel__track-container">
+                        <ul class="carousel__track">
+                            <li class="carousel__slide current-slide">
+                                <img class="carousel__image" src="media/6-nobg.png" alt="Chef A Special Dish 1">
+                            </li>
+                            <li class="carousel__slide">
+                                <img class="carousel__image" src="media/7-nobg.png" alt="Chef A Special Dish 2">
+                            </li>
+                            <li class="carousel__slide">
+                                <img class="carousel__image" src="media/8-nobg.png" alt="Chef A Special Dish 3">
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button class="carousel__button carousel__button--right">&gt;</button>
+
+                    <div class="carousel__nav">
+                        <div class="carousel__indicator current-slide"></div>
+                        <div class="carousel__indicator"></div>
+                        <div class="carousel__indicator"></div>
+                    </div>
+                </div>
+
+                <h1 class="hero-title">Chef A's Specials</h1>
+                <a href="store.html" class="hero-order-btn">Order Now</a>
+            </section>
+
+            <section class="home-cards">
+                <div class="special-card">
+                    <img class="card-dish card-dish--tl" src="media/6.png" alt="Dish">
+                    <div class="special-card__content">
+                        <!-- Pagkain picture 1 -->
+                    </div>
+                    <img class="card-dish card-dish--br" src="media/8.png" alt="Dish">
+                </div>
+
+                <div class="special-card">
+                    <img class="card-dish card-dish--tl" src="media/7.png" alt="Dish">
+                    <div class="special-card__content">
+                        <!-- Pagkain picture 2 -->
+                    </div>
+                    <img class="card-dish card-dish--br" src="media/6.png" alt="Dish">
+                </div>
+
+                <div class="special-card">
+                    <img class="card-dish card-dish--tl" src="media/8.png" alt="Dish">
+                    <div class="special-card__content">
+                        <!-- Pagkain picture 3 dito lagay -->
+                    </div>
+                    <img class="card-dish card-dish--br" src="media/7.png" alt="Dish">
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="site-footer__col">
+                <h4>NAVIGATION</h4>
+                <a href="store.html">Store</a>
+                <a href="about.html">About Us</a>
+
+                <h4 class="footer-spacer">FOLLOW US ON</h4>
+                <div class="site-footer__socials">
+                    <a href="https://www.facebook.com/ChefAfoodtrays" target="_blank" rel="noopener" title="Facebook">
+                        <img src="media/facebook.png" alt="Facebook">
+                    </a>
+                    <a href="#" target="_blank" rel="noopener" title="X">
+                        <span class="social-x-icon">&#120143;</span>
+                    </a>
+                    <a href="https://www.instagram.com/chefa.beam" target="_blank" rel="noopener" title="Instagram">
+                        <img src="media/instagram.png" alt="Instagram">
+                    </a>
+                </div>
             </div>
-            <button class="carousel__button carousel__button--right">></button>
 
-            <div class="carousel__nav">
-                <div class="carousel__indicator current-slide"></div>
-                <div class="carousel__indicator"></div>
-                <div class="carousel__indicator"></div>
+            <div class="site-footer__col">
+                <h4>CONTACT US</h4>
+                <p>+63 916 427 5197</p>
+                <p>chefa@gmail.com</p>
+
+                <h4 class="footer-spacer">OWNER</h4>
+                <p>Chef A</p>
             </div>
-        </div>
 
-        <div class="introduction">
-            <img src="media/chefa.png" alt="">
-            <p class="introduction__paragraph">
-                At Chef A, we bring together a variety of delicious choices for every craving and occasion. From satisfying pasta favorites to hearty rice meals and dishes made for sharing, there's something to explore on our menu.
-            </p>
-        </div>
-
-        <footer>
-            <div class="footer__contacts">
-                <h3 class="footer__follow-us">
-                    Follow us
-                </h3>
-                <ul>
-                    <li>
-                        <a class="footer__fb-link" href="https://www.facebook.com/ChefAfoodtrays" target="_blank" rel="noopener">
-                            Facebook page: <img class="footer__link-pic" src="media/facebook.png" alt="">
-                        </a>
-                    </li>
-                    <li>
-                        <a class="footer__ig-link" href="https://www.instagram.com/chefa.beam" target="_blank" rel="noopener">
-                            Instagram page: <img class="footer__link-pic" src="media/instagram.png" alt="">
-                        </a>
-                    </li>
-                </ul>
-
-                <br>
-
-                <h3 class="footer__contact-us">
-                    Contact us
-                </h3>
-                <ul>
-                    <li>
-                        <h4 class="footer__contact-no">
-                            Contact No.: <span>+63 916 427 5197</span>
-                        </h4>
-                    </li>
-                    <li>
-                        <h4 class="footer__email">
-                            Email: <span>chefa@gmail.com</span>
-                        </h4>
-                    </li>
-                </ul>
+            <div class="site-footer__brand">
+                <img class="site-footer__logo" src="media/icon.png" alt="Chef A Logo">
+                <img class="site-footer__name" src="media/name-no-bg.png" alt="Chef A">
+                <p class="site-footer__copy">&copy; 2026. All Rights Reserved.</p>
             </div>
-            <div class="footer__brand">
-                <img class="footer__logo" src="media/icon.png" alt="">
-                <img class="footer__name" src="media/name-no-bg.png" alt="">
-                &copy; 2026
-            </div>
-            <div class="footer__nav">
-                <h3 class="footer__visit">
-                    Visit Us
-                </h3>
-                <br>
-                <a href="https://maps.app.goo.gl/qWa8F74htxB3aomB9">
-                    <img class="footer__map" src="media/map.png" alt="">
+
+            <div class="site-footer__col site-footer__location">
+                <h4>LOCATION</h4>
+                <a class="site-footer__address" href="https://maps.app.goo.gl/qWa8F74htxB3aomB9" target="_blank" rel="noopener">
+                    P. Parada St. Cor I. Asiñas St., Brgy. Sta. Lucia, San Juan City, Manila, Philippines, 1500
+                </a>
+                <a href="https://maps.app.goo.gl/qWa8F74htxB3aomB9" target="_blank" rel="noopener">
+                    <img class="site-footer__map" src="media/map.png" alt="Chef A Location Map">
                 </a>
             </div>
         </footer>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        
-
         <!-- Login/SignUp Popup Modal -->
         <div id="authModal" class="auth_modal_display">
             <div class="auth_modal_card">
-                <button id="closeAuthModal" class="auth_close_btn">&times;</button>
+                <button id="closeAuthModal" class="auth_close_btn">x</button>
 
-            <!-- Left Side of Modal -->
-            <div class="auth_left_modal">
-                <div class="image_box">
-                    <img src="logo.png" alt="Chef A Logo" class="ChefA_logo">
-                </div>
+                <div class="auth_left_modal">
+                    <div class="image_box">
+                        <img src="media/logo.png" alt="Chef A Logo" class="ChefA_logo">
+                    </div>
 
-                <div class="tagline">
-                    <span class="tagline-text">San Juan's Favorite Specials</span>
+                    <div class="tagline">
+                        <span class="tagline-text">San Juan's Favorite Specials</span>
                     </div>
 
                     <h3 class="headline">Sign up today to order your first order!</h3>
                     <p class="sub_headline">Save your delivery address, track orders, and unlock Chef A's special deals.</p>
                 </div>
 
-                <!-- Right Side of Modal -->
                 <div class="auth_right_modal">
-
-                    <!-- Welcome View -->
                     <div id="authWelcomeView" class="auth_view active">
                         <h2 class="auth_title">Welcome!</h2>
                         <p class="auth_subtitle">Sign up or log in to continue!</p>
@@ -195,7 +176,6 @@
                         </p>
                     </div>
 
-                    <!-- Log In Form View -->
                     <div id="authLoginView" class="auth_view">
                         <button type="button" class="btn_back" data-target="authWelcomeView">&larr; Back</button>
                         <h2 class="auth_title">Log in</h2>
@@ -214,7 +194,6 @@
                         </form>
                     </div>
 
-                    <!-- Sign Up Form View -->
                     <div id="authSignupView" class="auth_view">
                         <button type="button" class="btn_back" data-target="authWelcomeView">&larr; Back</button>
                         <h2 class="auth_title">Create account</h2>
@@ -240,105 +219,103 @@
             </div>
         </div>
 
-
         <script>
-            const track = document.querySelector(".carousel__track");
-            const slides = Array.from(track.children);
-            const dotsNav = document.querySelector(".carousel__nav")
-            const dots = Array.from(dotsNav.children);
-            const leftCarousel = document.querySelector(".carousel__button--left");
-            const rightCarousel = document.querySelector(".carousel__button--right");
-            const slideWidth = slides[0].getBoundingClientRect().width;
-            // CAROUSEL
+            (() => {
+                const track = document.querySelector(".carousel__track");
+                const slides = Array.from(track.children);
+                const dotsNav = document.querySelector(".carousel__nav");
+                const dots = Array.from(dotsNav.children);
+                const leftCarousel = document.querySelector(".carousel__button--left");
+                const rightCarousel = document.querySelector(".carousel__button--right");
+                const slideWidth = slides[0].getBoundingClientRect().width;
 
-            for (let i = 0; i < slides.length; i++) {
-                slides[i].style.left = i * slideWidth + "px";
-            }
-
-            function getIndex(i) {
-                return Math.abs(i % slides.length);
-            }
-
-
-            function getPrevSlide(currentSlide) {
-                let i = 0;
-                for(; i < slides.length; i++){
-                    if(slides[i] === currentSlide) {
-                        break
-                    }
+                // CAROUSEL
+                for (let i = 0; i < slides.length; i++) {
+                    slides[i].style.left = i * slideWidth + "px";
                 }
-                return getIndex(i + (slides.length - 1));
-            }
 
-            function getNextSlide(currentSlide) {
-                let i = 0;
-                for(; i < slides.length; i++){
-                    if(slides[i] === currentSlide) {
-                        break
-                    }
+                function getIndex(i) {
+                    return Math.abs(i % slides.length);
                 }
-                return getIndex(i + 1);
-            }
 
-            function getPrevDot(currentSlide) {
-                let i = 0;
-                for(; i < dots.length; i++){
-                    if(dots[i] === currentSlide) {
-                        break
+                function getPrevSlide(currentSlide) {
+                    let i = 0;
+                    for (; i < slides.length; i++) {
+                        if (slides[i] === currentSlide) {
+                            break;
+                        }
                     }
+                    return getIndex(i + (slides.length - 1));
                 }
-                return getIndex(i + (dots.length - 1));
-            }
 
-            function getNextDot(currentSlide) {
-                let i = 0;
-                for(; i < dots.length; i++){
-                    if(dots[i] === currentSlide) {
-                        break
+                function getNextSlide(currentSlide) {
+                    let i = 0;
+                    for (; i < slides.length; i++) {
+                        if (slides[i] === currentSlide) {
+                            break;
+                        }
                     }
+                    return getIndex(i + 1);
                 }
-                return getIndex(i + 1);
-            }
 
-            leftCarousel.addEventListener("click", function() {
-                const currentSlide = track.querySelector(".current-slide");
-                const prevSlide = slides[getPrevSlide(currentSlide)]
-                const amountToMove =  prevSlide.style.left;
-                
-                const currentDot = dotsNav.querySelector(".current-slide");
-                const prevDot = dots[getPrevDot(currentDot)]
-                
-                console.log(getPrevSlide(currentSlide))
+                function getPrevDot(currentSlide) {
+                    let i = 0;
+                    for (; i < dots.length; i++) {
+                        if (dots[i] === currentSlide) {
+                            break;
+                        }
+                    }
+                    return getIndex(i + (dots.length - 1));
+                }
 
-                // move
-                track.style.transform = "translateX(-" + amountToMove + ")";
-                currentDot.style.background = "rgba(0, 0, 0, 0.3)";
-                prevDot.style.background = "rgba(0, 0, 0, 0.75)";
+                function getNextDot(currentSlide) {
+                    let i = 0;
+                    for (; i < dots.length; i++) {
+                        if (dots[i] === currentSlide) {
+                            break;
+                        }
+                    }
+                    return getIndex(i + 1);
+                }
 
-                prevDot.classList.add("current-slide");
-                currentDot.classList.remove("current-slide");
-                prevSlide.classList.add("current-slide");
-                currentSlide.classList.remove("current-slide");
+                leftCarousel.addEventListener("click", function () {
+                    const currentSlide = track.querySelector(".current-slide");
+                    const prevSlide = slides[getPrevSlide(currentSlide)];
+                    const amountToMove = prevSlide.style.left;
+
+                    const currentDot = dotsNav.querySelector(".current-slide");
+                    const prevDot = dots[getPrevDot(currentDot)];
+
+                    // move
+                    track.style.transform = "translateX(-" + amountToMove + ")";
+                    currentDot.style.background = "rgba(0, 0, 0, 0.3)";
+                    prevDot.style.background = "rgba(0, 0, 0, 0.75)";
+
+                    prevDot.classList.add("current-slide");
+                    currentDot.classList.remove("current-slide");
+                    prevSlide.classList.add("current-slide");
+                    currentSlide.classList.remove("current-slide");
                 });
 
-            rightCarousel.addEventListener("click", function() {
-                const currentSlide = track.querySelector(".current-slide");
-                const nextSlide = slides[getNextSlide(currentSlide)]
-                const amountToMove =  nextSlide.style.left;
-                
-                const currentDot = dotsNav.querySelector(".current-slide");
-                const nextDot = dots[getNextDot(currentDot)]
-                
-                // move
-                track.style.transform = "translateX(-" + amountToMove + ")";
-                currentDot.style.background = "rgba(0, 0, 0, 0.3)";
-                nextDot.style.background = "rgba(0, 0, 0, 0.75)";
+                rightCarousel.addEventListener("click", function () {
+                    const currentSlide = track.querySelector(".current-slide");
+                    const nextSlide = slides[getNextSlide(currentSlide)];
+                    const amountToMove = nextSlide.style.left;
 
-                nextDot.classList.add("current-slide");
-                currentDot.classList.remove("current-slide");
-                nextSlide.classList.add("current-slide");
-                currentSlide.classList.remove("current-slide");
-            });
+                    const currentDot = dotsNav.querySelector(".current-slide");
+                    const nextDot = dots[getNextDot(currentDot)];
+
+                    // move
+                    track.style.transform = "translateX(-" + amountToMove + ")";
+                    currentDot.style.background = "rgba(0, 0, 0, 0.3)";
+                    nextDot.style.background = "rgba(0, 0, 0, 0.75)";
+
+                    nextDot.classList.add("current-slide");
+                    currentDot.classList.remove("current-slide");
+                    nextSlide.classList.add("current-slide");
+                    currentSlide.classList.remove("current-slide");
+                });
+            })();
         </script>
     </body>
 </html>
