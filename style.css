@@ -627,6 +627,10 @@ footer a {
     flex-direction: flex-end;
 }
 
+.cart__buttons > .total{
+
+}
+
 
 /* CART INTERFACE */
 
