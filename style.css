@@ -1515,3 +1515,245 @@ footer a {
 #carousel.hero-carousel .carousel__indicator.current-slide {
     background: #ffffff;
 }
+
+/* ---------- HOME PAGE  ---------- */
+
+.home-body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f3f7f3 0%, #c8dec9 25%, #65966a 60%, #376b3d 100%);
+    background-attachment: fixed;
+}
+
+.home-main {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 40px 28px 80px;
+}
+
+/* Hero Dishes */
+.home-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px 0 60px;
+}
+
+.hero-dishes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 960px;
+    margin-bottom: 30px;
+}
+
+.hero-dish {
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.hero-dish img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-dish--side {
+    width: 250px;
+    height: 250px;
+    cursor: pointer;
+    z-index: 1;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.25));
+}
+
+.hero-dish--side:hover {
+    transform: scale(1.05);
+}
+
+.hero-dish--center {
+    width: 340px;
+    height: 340px;
+    margin: 0 -28px;
+    z-index: 2;
+    filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.35));
+}
+
+.hero-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 46px;
+    font-weight: bold;
+    color: #ffffff;
+    margin: 10px 0 24px;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+}
+
+.hero-order-btn {
+    display: inline-block;
+    background: #ffffff;
+    color: #111111;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 13px 38px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.hero-order-btn:hover {
+    background: #137535;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* 3 White Feature Cards */
+.home-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 20px;
+}
+
+.special-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 28px;
+    min-height: 310px;
+    padding: 36px 26px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-dish {
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    object-fit: cover;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
+}
+
+.card-dish--tl {
+    top: -22px;
+    left: -18px;
+}
+
+.card-dish--br {
+    bottom: -22px;
+    right: -18px;
+}
+
+/* ---------- SITE FOOTER (4-COLUMN MOCKUP) ---------- */
+
+.site-footer {
+    margin: 0;
+    width: 100%;
+    background: #9f9f9f;
+    color: #111111;
+    padding: 28px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 1.1fr 1.4fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.site-footer h4 {
+    color: #ffffff;
+    font-size: 13px;
+    letter-spacing: 0.6px;
+    margin: 0 0 10px;
+}
+
+.site-footer .footer-spacer {
+    margin-top: 22px;
+}
+
+.site-footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.site-footer__col a,
+.site-footer__col p {
+    margin: 0;
+    font-size: 14px;
+    color: #111111;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.site-footer__col a:hover {
+    text-decoration: underline;
+}
+
+.site-footer__socials {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 4px;
+}
+
+.site-footer__socials img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+}
+
+.social-x-icon {
+    font-size: 22px;
+    line-height: 1;
+    color: #111111;
+}
+
+.site-footer__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+}
+
+.site-footer__logo {
+    height: 82px;
+    width: auto;
+    object-fit: contain;
+}
+
+.site-footer__name {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+}
+
+.site-footer__copy {
+    margin: 4px 0 0;
+    font-size: 11px;
+    color: #111111;
+}
+
+.site-footer__address {
+    font-size: 12px !important;
+    line-height: 1.4;
+    text-decoration: underline !important;
+    margin-bottom: 10px !important;
+}
+
+.site-footer__map {
+    width: 100%;
+    max-width: 230px;
+    height: 92px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
