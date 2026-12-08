@@ -944,7 +944,8 @@
         <script>
             // Single Elements
             let valueInput = document.querySelector(".dishes__amount-value").value;
-            let sumTotal = Number(document.querySelector(".sum-total"));
+            let sumTotal = 0;
+            let displayTotal = document.querySelector(".sum-total").innerHTML;
             
             const subButton = document.querySelector(".dishes__order--sub");
             const addButton = document.querySelector(".dishes__order--add");
@@ -964,25 +965,6 @@
             let currentCartMeals = [];
             let currentCartPrices = [];
             let currentCartQuantity = [];
-
-
-            // document.querySelectorAll('.number-input').forEach(meal => {
-            //     const input = meal.querySelector('input[type="number"]');
-            //     const btnDec = meal.querySelector('.btn-decrement');
-            //     const btnInc = meal.querySelector('.btn-increment');
-
-            //     btnDec.addEventListener('click', () => {
-            //         input.stepDown();
-            //         input.dispatchEvent(new Event('input', { bubbles: true }));
-            //     });
-
-            //     btnInc.addEventListener('click', () => {
-            //         input.stepUp();
-            //         input.dispatchEvent(new Event('input', { bubbles: true }));
-            //     });
-            // });
-
-
 
             // ORDERING SYSTEM
 
@@ -1024,8 +1006,9 @@
                 const dishName = document.querySelector(dish).innerHTML;
                 const dishPrice = Number(document.querySelector(price).innerHTML);
                 const currentValueInput = document.querySelector(groupInDish);
-                const sum = currentValueInput * dishPrice;
-                const currentTotal = sum + sumTotal.value;
+                const currentSum = Number(currentValueInput.value) * dishPrice;
+
+                const total = displayTotal + currentSum;
                 
                 if (Number(currentValueInput.value) <= 0) {
                     alert("Please set a number for orders")
@@ -1035,7 +1018,11 @@
                     currentCartQuantity.push(Number(currentValueInput.value));
                     cart.classList.add("has-order");
 
-                    sumTotal.innerHTML += sum;
+
+                    displayTotal.innerHTML = total;
+                    console.log(displayTotal.innerHTML)
+                    console.log(total)
+                    console.log(displayTotal)
 
                 }
             }
