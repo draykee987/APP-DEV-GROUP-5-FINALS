@@ -1,3 +1,4 @@
+DROP DATABASE IF EXISTS CHEF_A;
 CREATE DATABASE CHEF_A;
 USE CHEF_A;
 
@@ -143,7 +144,6 @@ INSERT INTO MENU_ITEM (ITEM_ID, ITEM_NAME, ITEM_DESCRIPTION, ITEM_PRICE, ITEM_ST
 	('', 'Pork Tonkatsu', 'Japanese style breaded pork with rice.', 175.00, 'Available'),
 	('', 'Loco Moco', 'Beef burger steak with rice.', 185.00, 'Available'),
 	('', 'Salted Egg Chicken', 'Fried chicken with salted egg powder with rice.', 185.00, 'Available'),
-	('', 'Sisig', 'Classic Filipino-style sisig with rice.', 185.00, 'Available'),
 	('', 'Roastbeef', 'Classic Pinoy-style roasted beef.', 205.00, 'Available'),
     ('', 'Bacon Mac & Cheese', 'Classic macaroni and bacon bits with cheese sauce.', 185.00, 'Available'),
 	('', 'Chicken & Mushroom', 'Pasta with sliced chicken and musshroom.', 185.00, 'Available'),
@@ -157,7 +157,6 @@ INSERT INTO MENU_ITEM (ITEM_ID, ITEM_NAME, ITEM_DESCRIPTION, ITEM_PRICE, ITEM_ST
 	('', 'Pancit Canton', 'Classic Pinoy-style pancit with vegetables.', 155.00, 'Available'),
 	('', 'Sweet & Sour Fish Fillet', 'Fish Fillet seared in sweet pepper sauce.', 215.00, 'Available'),
 	('', 'Lechon Paksiw', 'Classic Pinoy-style lechon paksiw.', 225.00, 'Available'),
-	('', 'Pork Steak', 'Pork braised in fish sauce and vinegar.', 225.00, 'Available'),
 	('', 'Bangus Ala Pobre', 'Opened Pinoy-style fried bangus', 235.00, 'Available'),
 	('', 'Callos', 'Tender beef stew.', 235.00, 'Available'),
 	('', 'Kare Kare', 'Classic Pinoy kare kare', 235.00, 'Available'),
@@ -253,13 +252,4 @@ BEGIN
     
     SET NEW.PAYMENT_AMOUNT = TOTAL_BILL;
 END //
-DELIMITER ;
-
-DESC CUSTOMER;
-DESC ORDERS;
-DESC MENU_ITEM;
-DESC ORDER_DETAIL;
-DESC PAYMENT;
-
-
-
+DELIMITER ;'
