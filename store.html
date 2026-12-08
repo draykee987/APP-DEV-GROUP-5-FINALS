@@ -834,16 +834,15 @@
 
 
         <div class="cart">
-            <div class="cart__label">
+            <h1 class="cart__label">
                 Orders
-            </div>
-            <div class="cart__">
-                
+            </h1>
+            <div class="cart__total">
+                <h2 class="total">Total: ₱<span id="sum-total">0</span></h2> 
             </div>
             <div class="cart__buttons">
                 <button class="cart__clear-order">Clear Order</button>
                 <button class="cart__view-order">View Order</button>
-                <div class="total">Total: ₱<span id="sum-total">0</span></div> 
             </div>
         </div>
 
@@ -981,6 +980,7 @@
             // Visible Elements (cart)
             const cartInterface = document.querySelector(".cart-interface");
             const viewCartBtn = document.querySelector(".cart__view-order");
+            const clearCartBtn = document.querySelector(".cart__clear-order");
             let orderList = document.getElementById("order-list");
             
             
@@ -1049,15 +1049,28 @@
             }
 
             // view cart functionality
-            viewCartBtn.addEventListener ("click", function() {
+            viewCartBtn.addEventListener("click", function() {
                 cartInterface.classList.add("is-open");
                 renderOrders();
             });
             
-            
+            clearCartBtn.addEventListener("click", function() {
+                currentCartMeals.length = 0;
+                currentCartPrices.length = 0;
+                currentCartQuantity.length = 0;
+                imageList.length = 0;
+
+                sumTotal = 0;
+                displayTotal.innerText = sumTotal;
+
+                cart.classList.remove("has-order");
+            });
+
             cartInterface.onclick = (e) => {
-                cartInterface.classList.remove("is-open");
-            }
+                if (e.target === cartInterface) {
+                    cartInterface.classList.remove("is-open");
+                }
+            };
 
             function renderOrders() {
                 orderList.innerHTML = '';
@@ -1073,54 +1086,29 @@
                         + '<h3 class="order__amount">' + currentCartQuantity[i] + '</h3>'
                         + '<h3 class="order__equals">=</h3>'
                         + '<h3 class="order__total">₱' + (currentCartQuantity[i] * currentCartPrices[i]) + '</h3>'
-                        + '<button class="order__remove"></button>'
-                    orderList.appendChild(li);
+                        + '<input type="image" src="media/bin.png" class="order__remove" onclick="removeOrder(' + i + ')"></input>'
+                        orderList.appendChild(li);
+                    }
+                    console.log(orderList.length)
+                };
+
+            function removeOrder(index) {
+
+                sumTotal -= (currentCartPrices[index] * currentCartQuantity[index])
+                displayTotal.innerText = sumTotal;
+
+                currentCartMeals.splice(index, 1);
+                currentCartPrices.splice(index, 1);
+                currentCartQuantity.splice(index, 1);
+                imageList.splice(index, 1);
+
+                if(sumTotal === 0){
+                    cartInterface.classList.remove("is-open");
+                    cart.classList.remove("has-order");
+                } else {
+                    renderOrders();
                 }
             };
-
-            function removeTask(index) {
-                tasks.splice(index, 1);
-                renderTasks();
-            };
-
-            // const accountBtn = document.getElementById("accountBtn");
-            // const authModal = document.getElementById("authModal");
-            // const closeBtn = document.getElementById("closeAuthModal");
-            // const views = document.querySelectorAll(".auth_view");
-
-            // function showView(id) {
-            //     views.forEach(view => view.classList.remove("active"));
-            //     document.getElementById(id).classList.add("active");
-            // }
-
-            // accountBtn.addEventListener("click", function() {
-            //     showView("authWelcomeView");
-            //     authModal.classList.add("is-open");
-            // });
-
-            // closeBtn.onclick = () => authModal.classList.remove("is-open");
-            // authModal.onclick = (e) => {
-            //     if (e.target === authModal) authModal.classList.remove("is-open");
-            // };
-
-            // document.getElementById("showLoginBtn").onclick = () => showView("authLoginView");
-            // document.getElementById("showSignupBtn").onclick = () => showView("authSignupView");
-            // document.querySelectorAll(".btn_back").forEach(btn => {
-            //     btn.onclick = () => showView("authWelcomeView");
-            // });
-
-            // document.getElementById("loginForm").onsubmit = (e) => {
-            //     e.preventDefault();
-            //     alert("Logged in!");
-            //     authModal.classList.remove("is-open");
-            // };
-
-            // document.getElementById("signupForm").onsubmit = (e) => {
-            //     e.preventDefault();
-            //     alert("Account created!");
-            //     authModal.classList.remove("is-open");
-            // };
-
 
         </script>
     </body>
