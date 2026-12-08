@@ -944,8 +944,8 @@
         <script>
             // Single Elements
             let valueInput = document.querySelector(".dishes__amount-value").value;
-            let sumTotal = 0;
             let displayTotal = document.querySelector(".sum-total").innerHTML;
+            let sumTotal = 0;
             
             const subButton = document.querySelector(".dishes__order--sub");
             const addButton = document.querySelector(".dishes__order--add");
@@ -1008,7 +1008,7 @@
                 const currentValueInput = document.querySelector(groupInDish);
                 const currentSum = Number(currentValueInput.value) * dishPrice;
 
-                const total = displayTotal + currentSum;
+                sumTotal += currentSum;
                 
                 if (Number(currentValueInput.value) <= 0) {
                     alert("Please set a number for orders")
@@ -1018,12 +1018,9 @@
                     currentCartQuantity.push(Number(currentValueInput.value));
                     cart.classList.add("has-order");
 
+                    displayTotal = sumTotal;
 
-                    displayTotal.innerHTML = total;
-                    console.log(displayTotal.innerHTML)
-                    console.log(total)
-                    console.log(displayTotal)
-
+                    currentValueInput.value = 0;
                 }
             }
 
