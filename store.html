@@ -831,6 +831,8 @@
 
 
 
+
+
         <div class="cart">
             <div class="cart__label">
                 Orders
@@ -841,17 +843,34 @@
             <div class="cart__buttons">
                 <button class="cart__clear-order">Clear Order</button>
                 <button class="cart__view-order">View Order</button>
-                <div class="total">Total: ₱<span class="sum-total">0</span></div> 
+                <div class="total">Total: ₱<span id="sum-total">0</span></div> 
             </div>
         </div>
 
 
 
-        <div class="cart-interface">
+        <div class="cart-interface is-open">
             <div class="cart-interface-card">
-
+                <h1>
+                    Cart
+                </h1>
+                <ul id="order-list"> 
+                    <li class="order order0">
+                        <img src="media/food-png/calamares.png" alt="">
+                        Calamares
+                        ₱185
+                        &times;
+                        3
+                        =
+                        ₱555
+                    </li>
+                </ul>
             </div>
         </div>
+
+
+
+
 
 
 
@@ -944,7 +963,7 @@
         <script>
             // Single Elements
             let valueInput = document.querySelector(".dishes__amount-value").value;
-            let displayTotal = document.querySelector(".sum-total").innerHTML;
+            let displayTotal = document.getElementById("sum-total");
             let sumTotal = 0;
             
             const subButton = document.querySelector(".dishes__order--sub");
@@ -961,11 +980,20 @@
             const dishesList = [...document.querySelectorAll(".dishes__dish")];
             const dishNames = [...document.querySelectorAll(".dishes__name")];
             const addToCarts = [...document.querySelectorAll(".dishes__add-to-cart")];
-
+            const images = [...document.querySelectorAll(".dishes__media")];
+            
             let currentCartMeals = [];
             let currentCartPrices = [];
             let currentCartQuantity = [];
+            let imageList = [];
 
+            // Visible Elements (cart)
+            const cartInterface = document.querySelector(".cart-interface");
+            const viewCartBtn = document.querySelector(".cart__view-order");
+            let orderList = document.getElementById("order-list");
+            
+            
+            
             // ORDERING SYSTEM
 
             for(let i = 0; i < dishesList.length; i++) {
@@ -974,11 +1002,12 @@
                 prices[i].classList.add("group-in-dish-price" + i);
                 addToCarts[i].classList.add("group-in-dish-add-to-cart" + i);
                 dishNames[i].classList.add("group-in-dish-name" + i)
+                images[i].classList.add("group-in-dish-image" + i)
                 
                 subButtons[i].setAttribute("onClick", "subQuantity('.group-in-dish" + i + "')" );
                 addButtons[i].setAttribute("onClick", "addQuantity('.group-in-dish" + i + "')" );
 
-                addToCarts[i].setAttribute("onClick", "addToCartFunction('.group-in-dish-name" + i + "', '.group-in-dish-price" + i + "', '.group-in-dish" + i + "')");
+                addToCarts[i].setAttribute("onClick", "addToCartFunction('.group-in-dish-name" + i + "', '.group-in-dish-price" + i + "', '.group-in-dish" + i + "', '.group-in-dish-image" + i + "')");
             }
 
 
@@ -1002,11 +1031,13 @@
                 }
             };
             
-            function addToCartFunction(dish, price, groupInDish) {
+            function addToCartFunction(dish, price, groupInDish, image) {
                 const dishName = document.querySelector(dish).innerHTML;
                 const dishPrice = Number(document.querySelector(price).innerHTML);
                 const currentValueInput = document.querySelector(groupInDish);
                 const currentSum = Number(currentValueInput.value) * dishPrice;
+
+                const imageOfMeal = document.querySelector(image).getAttribute('src');
 
                 sumTotal += currentSum;
                 
@@ -1016,14 +1047,37 @@
                     currentCartMeals.push(dishName);
                     currentCartPrices.push(dishPrice);
                     currentCartQuantity.push(Number(currentValueInput.value));
+                    imageList.push(imageOfMeal)
+
                     cart.classList.add("has-order");
 
-                    displayTotal = sumTotal;
+                    displayTotal.innerText = sumTotal;
 
                     currentValueInput.value = 0;
+
+
+
+                    // add orders in order list
                 }
             }
 
+            // view cart functionality
+            viewCartBtn.addEventListener ("click", function() {
+                cartInterface.classList.add("is-open");
+            });
+
+            cartInterface.onclick = (e) => {
+                if (e.target === cartInterface) cartInterface.classList.remove("is-open");
+            };
+
+            function renderOrders() {
+                orderList.innerHTML = '';
+                for (let i = 0; i < currentCartMeals.length; i++) {
+                    let li = document.createElement('li');
+                    li.innerHTML = currentCartMeals[i] +' <button onclick="removeTask(' + i + ')">Remove</button><input type="checkbox" class="checkMe" onclick="check(' + i + ')">Mark as Done ';
+                    list.appendChild(li);
+                }
+            };
 
             // const accountBtn = document.getElementById("accountBtn");
             // const authModal = document.getElementById("authModal");
