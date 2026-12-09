@@ -43,7 +43,8 @@ app.post("/login", async (req, res) => {
 })
 
 app.post("/order", async (req, res) => {
-    const { customerId, address, items } = req.body;
+    const { customerId, address, items, paymentMethod } = req.body;
+    const method = paymentMethod === "Online Payment" ? "Online Payment" : "Cash";
 
     await db.execute(
         "INSERT INTO ORDERS (ORDER_ID, CUS_ID, ORDER_STATUS, ORDER_TYPE, DELIVERY_FEE, DELIVERY_ADDRESS) VALUES ('', ?, 'PENDING', 'Delivery', 50, ?)", [customerId, address]
@@ -64,7 +65,7 @@ app.post("/order", async (req, res) => {
     }
 
     await db.execute(
-        "INSERT INTO PAYMENT (PAYMENT_ID, ORDER_ID, PAYMENT_METHOD, PAYMENT_AMOUNT) VALUES ('', ?, 'Cash', 0)", [orderId]
+        "INSERT INTO PAYMENT (PAYMENT_ID, ORDER_ID, PAYMENT_METHOD, PAYMENT_AMOUNT) VALUES ('', ?, ?, 0)", [orderId, method]
     );
 
     res.send("Order placed: " + orderId);
