@@ -10,6 +10,7 @@ const post = (url, data) =>
         body: JSON.stringify(data)
     });
 
+/* ---------- AUTH MODAL ---------- */
 const modal = $("authModal");
 const showView = (id) => {
     document.querySelectorAll(".auth_view").forEach((v) => v.classList.remove("active"));
@@ -20,52 +21,58 @@ const openAuthModal = () => {
     modal.classList.add("is-open");
 };
 
-$("accountBtn").onclick = () => {
-    if (!localStorage.getItem("customerId")) return openAuthModal();
-    if (confirm("You are logged in. Log out?")) localStorage.removeItem("customerId");
-};
-$("closeAuthModal").onclick = () => modal.classList.remove("is-open");
-$("showLoginBtn").onclick = () => showView("authLoginView");
-$("showSignupBtn").onclick = () => showView("authSignupView");
-document.querySelectorAll(".btn_back").forEach((b) => (b.onclick = () => showView("authWelcomeView")));
+if ($("accountBtn") && modal) {
+    $("accountBtn").onclick = () => {
+        if (!localStorage.getItem("customerId")) return openAuthModal();
+        if (confirm("You are logged in. Log out?")) localStorage.removeItem("customerId");
+    };
+    $("closeAuthModal").onclick = () => modal.classList.remove("is-open");
+    modal.onclick = (e) => {
+        if (e.target === modal) modal.classList.remove("is-open");
+    };
+    $("showLoginBtn").onclick = () => showView("authLoginView");
+    $("showSignupBtn").onclick = () => showView("authSignupView");
+    document.querySelectorAll(".btn_back").forEach((b) => (b.onclick = () => showView("authWelcomeView")));
 
-$("signupForm").onsubmit = async (e) => {
-    e.preventDefault();
-    const names = $("signupName").value.trim().split(/\s+/);
-    if (names.length < 2) return alert("Please enter your first and last name.");
+    $("signupForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const names = $("signupName").value.trim().split(/\s+/);
+        if (names.length < 2) return alert("Please enter your first and last name.");
 
-    const lastName = names.pop();
-    const res = await post("/signup", {
-        firstName: names.join(" "),
-        lastName,
-        email: $("signupEmail").value.trim(),
-        password: $("signupPassword").value
-    });
+        const lastName = names.pop();
+        const res = await post("/signup", {
+            firstName: names.join(" "),
+            lastName,
+            email: $("signupEmail").value.trim(),
+            password: $("signupPassword").value
+        });
 
-    if (res.ok) {
-        alert("Account created! Please log in.");
-        showView("authLoginView");
-    } else {
-        alert("Could not sign up. That email may already be registered.");
-    }
-};
+        if (res.ok) {
+            alert("Account created! Please log in.");
+            showView("authLoginView");
+        } else {
+            alert("Could not sign up. That email may already be registered.");
+        }
+    };
 
-$("loginForm").onsubmit = async (e) => {
-    e.preventDefault();
-    const res = await post("/login", {
-        email: $("loginEmail").value.trim(),
-        password: $("loginPassword").value
-    });
+    $("loginForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const res = await post("/login", {
+            email: $("loginEmail").value.trim(),
+            password: $("loginPassword").value
+        });
 
-    if (res.ok) {
-        localStorage.setItem("customerId", (await res.json()).customerId);
-        modal.classList.remove("is-open");
-        alert("Logged in!");
-    } else {
-        alert("Wrong email or password.");
-    }
-};
+        if (res.ok) {
+            localStorage.setItem("customerId", (await res.json()).customerId);
+            modal.classList.remove("is-open");
+            alert("Logged in!");
+        } else {
+            alert("Wrong email or password.");
+        }
+    };
+}
 
+/* ---------- STORE PAGE: CHECKOUT BUTTON & LIVE DB PRICES ---------- */
 if (document.querySelector(".cart__buttons")) {
     const btn = document.createElement("button");
     btn.className = "cart__view-order";
@@ -78,28 +85,48 @@ if (document.querySelector(".cart__buttons")) {
     document.querySelector(".cart__buttons").appendChild(btn);
 
     fetch("/menu")
-        .then((res) => res.json())
+        .then((res) => (res.ok ? res.json() : []))
         .then((items) => {
             const prices = {};
             items.forEach((m) => (prices[norm(m.ITEM_NAME)] = Number(m.ITEM_PRICE)));
 
             document.querySelectorAll(".dishes__dish").forEach((dish) => {
-                const price = prices[norm(dish.querySelector(".dishes__name").innerHTML)];
+                const price = prices[norm(dish.querySelector(".dishes__name").textContent)];
                 if (price) dish.querySelector(".dishes__price").textContent = price;
             });
-        });
+        })
+        .catch(() => {});
 }
 
+/* ---------- CART / CHECKOUT PAGE ---------- */
 async function initCart() {
     const saved = JSON.parse(localStorage.getItem("cart") || "[]");
-
     const menu = {};
-    (await (await fetch("/menu")).json()).forEach((m) => {
-        menu[norm(m.ITEM_NAME)] = { id: m.ITEM_ID, name: m.ITEM_NAME, price: Number(m.ITEM_PRICE) };
+
+    try {
+        const res = await fetch("/menu");
+        if (res.ok) {
+            (await res.json()).forEach((m) => {
+                menu[norm(m.ITEM_NAME)] = {
+                    id: m.ITEM_ID,
+                    name: m.ITEM_NAME,
+                    price: Number(m.ITEM_PRICE)
+                };
+            });
+        }
+    } catch {
+        // Offline / Live Server fallback: use prices stored from store.html
+    }
+
+    const cart = saved.map((s) => {
+        const dbItem = menu[norm(s.name)];
+        return {
+            id: dbItem ? dbItem.id : null,
+            name: dbItem ? dbItem.name : s.name,
+            price: dbItem ? dbItem.price : Number(s.price || 0),
+            quantity: Number(s.quantity || 1)
+        };
     });
-    const cart = saved
-        .filter((s) => menu[norm(s.name)])
-        .map((s) => ({ ...menu[norm(s.name)], quantity: s.quantity }));
 
     let subtotal = 0;
     $("orderItemsList").innerHTML = cart.length ? "" : "<p>Your cart is empty.</p>";
@@ -108,6 +135,7 @@ async function initCart() {
         $("orderItemsList").innerHTML +=
             `<div class="summary-row"><span>${c.quantity} x ${c.name}</span><strong>${peso(c.price * c.quantity)}</strong></div>`;
     });
+
     const fee = cart.length ? DELIVERY_FEE : 0;
     const total = subtotal + fee;
     $("summarySubtotal").textContent = peso(subtotal);
@@ -162,4 +190,53 @@ async function initCart() {
     };
 }
 
-if ($("placeOrderBtn")) initCart();
+if ($("placeOrderBtn")) {
+    initCart();
+
+    // Auto-update checkout if store.html modifies the cart in another tab
+    window.addEventListener("storage", (e) => {
+        if (e.key === "cart") initCart();
+    });
+}
+
+/* ---------- STORE PAGE: AUTO-WRAP CATEGORY SLIDERS ---------- */
+if (document.body.classList.contains("store-body")) {
+    document.querySelectorAll(".dishes__list").forEach((list) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "store-slider";
+
+        const leftBtn = document.createElement("button");
+        leftBtn.type = "button";
+        leftBtn.className = "store-slider__btn store-slider__btn--left";
+        leftBtn.setAttribute("aria-label", "Previous");
+        leftBtn.innerHTML = "&#9664;";
+
+        const rightBtn = document.createElement("button");
+        rightBtn.type = "button";
+        rightBtn.className = "store-slider__btn store-slider__btn--right";
+        rightBtn.setAttribute("aria-label", "Next");
+        rightBtn.innerHTML = "&#9654;";
+
+        list.parentNode.insertBefore(wrapper, list);
+        wrapper.appendChild(leftBtn);
+        wrapper.appendChild(list);
+        wrapper.appendChild(rightBtn);
+
+        leftBtn.addEventListener("click", () => {
+            list.scrollBy({ left: -280, behavior: "smooth" });
+        });
+
+        rightBtn.addEventListener("click", () => {
+            list.scrollBy({ left: 280, behavior: "smooth" });
+        });
+    });
+}
+
+/* ---------- AUTO HIGHLIGHT CURRENT PAGE IN HEADER ---------- */
+const currentFile = window.location.pathname.split("/").pop() || "home.html";
+document.querySelectorAll("header a").forEach((link) => {
+    link.classList.remove("current-page");
+    if (link.getAttribute("href") === currentFile) {
+        link.classList.add("current-page");
+    }
+});
