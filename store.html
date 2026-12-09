@@ -25,7 +25,6 @@
             <a class="header__home" href="home.html">Home</a>
             <a class="header__store current-page" href="store.html">Store</a>
             <a class="header__about-us" href="about.html">About Us</a>
-            <a class="header__contact-us" href="contactus.html">Contact Us</a>
             
             <div class="header__padding2"> 
                 <a id="accountBtn" >
@@ -818,7 +817,7 @@
                     Visit Us
                 </h3>
                 <br>
-                <a href="https://maps.app.goo.gl/qWa8F74htxB3aomB9">
+                <a href="https://maps.app.goo.gl/qWa8F74htxB3aomB9" target="_blank" rel="noopener">
                     <img class="footer__map" src="media/map.png" alt="">
                 </a>
             </div>
@@ -1034,6 +1033,14 @@
                 
                 if (Number(currentValueInput.value) <= 0) {
                     alert("Please set a number for orders")
+                } else if(currentCartMeals.includes(dishName)) {
+                    currentCartQuantity[currentCartMeals.indexOf(dishName)] += Number(currentValueInput.value);
+                    
+                    cart.classList.add("has-order");
+                    
+                    displayTotal.innerText = sumTotal;
+                    
+                    currentValueInput.value = 0;       
                 } else {
                     currentCartMeals.push(dishName);
                     currentCartPrices.push(dishPrice);
@@ -1044,7 +1051,7 @@
 
                     displayTotal.innerText = sumTotal;
 
-                    currentValueInput.value = 0;
+                    currentValueInput.value = 0;       
                 }
             }
 
