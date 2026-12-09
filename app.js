@@ -71,9 +71,8 @@ if (document.querySelector(".cart__buttons")) {
     btn.className = "cart__view-order";
     btn.textContent = "Checkout";
     btn.onclick = () => {
-        if (currentCartMeals.length === 0) return alert("Your cart is empty.");
-        const cart = currentCartMeals.map((name, i) => ({ name, quantity: currentCartQuantity[i] }));
-        localStorage.setItem("cart", JSON.stringify(cart));
+        const savedCart = JSON.parse(localStorage.getItem("cart") || "[]");
+        if (savedCart.length === 0) return alert("Your cart is empty.");
         location.href = "cart.html";
     };
     document.querySelector(".cart__buttons").appendChild(btn);

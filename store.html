@@ -1,826 +1,831 @@
 <!DOCTYPE html>
 
 <html lang="en">
-    <head>
-        <title>Order</title>
-        <link rel="icon" type="image/x-icon" href="media/icon.ico">
-        <link rel="stylesheet" href="style.css">
-        <script src="app.js" defer></script>
-        <style>
-            body {
-                background-image: linear-gradient(to bottom, white, #147636 );
-            }
-        </style>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
 
-    <body>
-        <header class="header-class">
-            <img class="header__logo" src="media/icon.png" alt="">
-            <img class="header__name" src="media/name.png" alt="">
-            
-            <div class="header__padding1"></div>
+<head>
+    <title>Order</title>
+    <link rel="icon" type="image/x-icon" href="media/icon.ico">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <style>
+        body {
+            background-image: linear-gradient(to bottom, white, #147636);
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
 
-            <a class="header__home" href="home.html">Home</a>
-            <a class="header__store current-page" href="store.html">Store</a>
-            <a class="header__about-us" href="about.html">About Us</a>
-            
-            <div class="header__padding2"></div>
-            
-            <input type="image" id="accountBtn" src="media/account.jpg" class="header__account" alt="Account">
-        </header>
-        
-        <div class="dishes">
-            <div class="dishes__ad">
+<body>
+    <header class="header-class">
+        <img class="header__logo" src="media/icon.png" alt="">
+        <img class="header__name" src="media/name.png" alt="">
 
-            </div>
-            
-            <div class="dishes barkada-bites">
-                <section>
-                    <h1>Barkada Bites</h1>
-                </section>
-                
-                <div class="dishes__list">
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Potato Wedges</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">155</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
+        <div class="header__padding1"></div>
+
+        <a class="header__home" href="home.html">Home</a>
+        <a class="header__store current-page" href="store.html">Store</a>
+        <a class="header__about-us" href="about.html">About Us</a>
+
+        <div class="header__padding2"></div>
+
+        <input type="image" id="accountBtn" src="media/account.jpg" class="header__account" alt="Account">
+    </header>
+
+    <div class="dishes">
+        <div class="dishes__ad">
+
+        </div>
+
+        <div class="dishes barkada-bites">
+            <section>
+                <h1>Barkada Bites</h1>
+            </section>
+
+            <div class="dishes__list">
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Potato Wedges</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">155</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
                     </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/quesadilla.png" alt="">
-                        <h3 class="dishes__name">Chicken Quesadilla</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">165</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-                    
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/quesadilla.png" alt="">
-                        <h3 class="dishes__name">Sausage Quesadilla</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">165</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Buttered Chicken</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Chicken and Chips</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-                    
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Dinakdakan</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/fish-and-chips.png" alt="">
-                        <h3 class="dishes__name">Fish and Chips</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/sisig.png" alt="">
-                        <h3 class="dishes__name">Sisig</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Tokwa't Baboy</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/quesadilla.png" alt="">
-                        <h3 class="dishes__name">Beef Quesadilla</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/calamares.png" alt="">
-                        <h3 class="dishes__name">Calamares</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Cheesy Beef Nachos</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Pork Tofu con Tausi</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Beef Salpicao</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">195</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Salted Egg Chicken Poppers</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">195</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/potato-wedges-overload.png" alt="">
-                        <h3 class="dishes__name">Potato Wedges Overload</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">195</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Lemon Butter Shrimp</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">205</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/gambas.png" alt="">
-                        <h3 class="dishes__name">Gambas</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">205</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
+                    <button class="dishes__add-to-cart">Add to cart</button>
                 </div>
-            </div> 
 
-            <div class="dishes rice-meals">
-                <section>
-                    <h1>Rice Meals</h1>
-                </section>
-                
-                <div class="dishes__list">
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/chicken-karaage.png" alt="">
-                        <h3 class="dishes__name">Chicken Karaage</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">155</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/quesadilla.png" alt="">
+                    <h3 class="dishes__name">Chicken Quesadilla</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">165</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
                     </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/fish-tempura-with-rice.png" alt="">
-                        <h3 class="dishes__name">Fish Tempura</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">165</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Garlic Sausage</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">165</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Sweet & Sour Fish</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">165</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Sweet Chili Pork</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">165</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/chicken-teriyaki.png" alt="">
-                        <h3 class="dishes__name">Chicken Teriyaki</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Fried Chicken</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/lechon-macau-pares.png" alt="">
-                        <h3 class="dishes__name">Lechon Macau Pares</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Pork Steak</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Pork Tonkatsu</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Loco Moco</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Salted Egg Chicken</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/sisig.png" alt="">
-                        <h3 class="dishes__name">Sisig</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/roastbeef.png" alt="">
-                        <h3 class="dishes__name">Roastbeef</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">205</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
+                    <button class="dishes__add-to-cart">Add to cart</button>
                 </div>
-            </div>
 
-            <div class="dishes pasta-twists">
-                <section>
-                    <h1>Pasta Twists</h1>
-                </section>
-                
-                <div class="dishes__list">
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/bacon-mac-and-cheese.png" alt="">
-                        <h3 class="dishes__name">Bacon Mac & Cheese</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/quesadilla.png" alt="">
+                    <h3 class="dishes__name">Sausage Quesadilla</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">165</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
                     </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Chicken & Mushroom</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Spicy Sausage</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Aglia Olio</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">195</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/beef-and-mushroom.png" alt="">
-                        <h3 class="dishes__name">Beef & Mushroom</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">195</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Beef & Sausage</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">195</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/aligue-shrimp.png" alt="">
-                        <h3 class="dishes__name">Aligue & Shrimp</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">205</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Truffle Pasta</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">205</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
+                    <button class="dishes__add-to-cart">Add to cart</button>
                 </div>
-            </div>
 
-            <div class="dishes specials">
-                <section>
-                    <h1>Specials</h1>
-                </section>
-                
-                <div class="dishes__list">
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Chop Suey</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">155</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Buttered Chicken</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
                     </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/pancit-canton.png" alt="">
-                        <h3 class="dishes__name">Pancit Canton</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">155</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/sweet-and-sour-fish.png" alt="">
-                        <h3 class="dishes__name">Sweet & Sour Fish Fillet</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">215</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Lechon Paksiw</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">225</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Pork Steak</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">225</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/bangus-ala-pobre.png" alt="">
-                        <h3 class="dishes__name">Bangus ala Pobre</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">235</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Callos</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">235</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Kare Kare</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">235</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Pinoy Fried Chicken</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">325</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
+                    <button class="dishes__add-to-cart">Add to cart</button>
                 </div>
-            </div>
 
-            <div class="dishes drinks-and-extras">
-                <section>
-                    <h1>Drinks and Extras</h1>
-                </section>
-                
-                <div class="dishes__list">
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Homemade Gulaman</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">60</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Chicken & Chips</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
                     </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">House Blend Iced Tea</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">60</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Rice</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">25</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Garlic Rice</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">30</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Garlic Bread</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">50</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Pita Bread</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">25</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Egg</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">20</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
-
-                    <div class="dishes__dish">
-                        <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
-                        <h3 class="dishes__name">Dip</h3>
-                        <h6 class="dishes__price-container">₱<span class="dishes__price">10</span></h6>
-                        <div class="dishes__amount">
-                            <button class="dishes__order dishes__order--sub">-</button>
-                            <input type="number" class="dishes__amount-value" value="0">
-                            <button class="dishes__order dishes__order--add">+</button>
-                        </div>
-                        <button class="dishes__add-to-cart">Add to cart</button>
-                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
                 </div>
+
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Dinakdakan</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/fish-and-chips.png" alt="">
+                    <h3 class="dishes__name">Fish & Chips</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/sisig.png" alt="">
+                    <h3 class="dishes__name">Sisig</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Tokwa't Baboy</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/quesadilla.png" alt="">
+                    <h3 class="dishes__name">Beef Quesadilla</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/calamares.png" alt="">
+                    <h3 class="dishes__name">Calamares</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Cheesy Beef Nachos</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Pork Tofu Con Tausi</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Beef Salpicao</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">195</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Salted Egg Chicken Poppers</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">195</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/potato-wedges-overload.png" alt="">
+                    <h3 class="dishes__name">Potato Wedges Overload</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">195</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Lemon Butter Shrimp</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">205</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/gambas.png" alt="">
+                    <h3 class="dishes__name">Gambas</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">205</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
             </div>
         </div>
 
-        <footer>
-            <div class="footer__contacts">
-                <h3 class="footer__follow-us">
-                    Follow us
-                </h3>
-                <ul>
-                    <li>
-                        <a class="footer__fb-link" href="https://www.facebook.com/ChefAfoodtrays" target="_blank" rel="noopener">
-                            Facebook page: <img class="footer__link-pic" src="media/facebook.png" alt="">
-                        </a>
-                    </li>
-                    <li>
-                        <a class="footer__ig-link" href="https://www.instagram.com/chefa.beam" target="_blank" rel="noopener">
-                            Instagram page: <img class="footer__link-pic" src="media/instagram.png" alt="">
-                        </a>
-                    </li>
-                </ul>
+        <div class="dishes rice-meals">
+            <section>
+                <h1>Rice Meals</h1>
+            </section>
 
-                <br>
+            <div class="dishes__list">
 
-                <h3 class="footer__contact-us">
-                    Contact us
-                </h3>
-                <ul>
-                    <li>
-                        <h4 class="footer__contact-no">
-                            Contact No.: <span>+63 916 427 5197</span>
-                        </h4>
-                    </li>
-                    <li>
-                        <h4 class="footer__email">
-                            Email: <span>chefa@gmail.com</span>
-                        </h4>
-                    </li>
-                </ul>
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/chicken-karaage.png" alt="">
+                    <h3 class="dishes__name">Chicken Karaage</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">155</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/fish-tempura-with-rice.png" alt="">
+                    <h3 class="dishes__name">Fish Tempura</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">165</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Garlic Sausage</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">165</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Sweet & Sour Fish</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">165</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Sweet Chili Pork</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">165</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/chicken-teriyaki.png" alt="">
+                    <h3 class="dishes__name">Chicken Teriyaki</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Fried Chicken</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/lechon-macau-pares.png" alt="">
+                    <h3 class="dishes__name">Lechon Macau Pares</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Pork Steak</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Pork Tonkatsu</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">175</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Loco Moco</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Salted Egg Chicken</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/roastbeef.png" alt="">
+                    <h3 class="dishes__name">Roastbeef</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">205</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
             </div>
-            <div class="footer__brand">
-                <img class="footer__logo" src="media/icon.png" alt="">
-                <img class="footer__name" src="media/name-no-bg.png" alt="">
-                &copy; 2026
+        </div>
+
+        <div class="dishes pasta-twists">
+            <section>
+                <h1>Pasta Twists</h1>
+            </section>
+
+            <div class="dishes__list">
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/bacon-mac-and-cheese.png" alt="">
+                    <h3 class="dishes__name">Bacon Mac & Cheese</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Chicken & Mushroom</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Spicy Sausage</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">185</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Aglio Olio</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">195</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/beef-and-mushroom.png" alt="">
+                    <h3 class="dishes__name">Beef & Mushroom</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">195</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Beef & Sausage</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">195</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/aligue-shrimp.png" alt="">
+                    <h3 class="dishes__name">Aligue & Shrimp</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">205</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Truffle Pasta</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">225</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
             </div>
-            <div class="footer__nav">
-                <h3 class="footer__visit">
-                    Visit Us
-                </h3>
-                <br>
-                <a href="https://maps.app.goo.gl/qWa8F74htxB3aomB9" target="_blank" rel="noopener">
-                    <img class="footer__map" src="media/map.png" alt="">
-                </a>
+        </div>
+
+        <div class="dishes specials">
+            <section>
+                <h1>Specials</h1>
+            </section>
+
+            <div class="dishes__list">
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Chopsuey</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">155</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/pancit-canton.png" alt="">
+                    <h3 class="dishes__name">Pancit Canton</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">155</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/sweet-and-sour-fish.png" alt="">
+                    <h3 class="dishes__name">Sweet & Sour Fish Fillet</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">215</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Lechon Paksiw</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">225</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/bangus-ala-pobre.png" alt="">
+                    <h3 class="dishes__name">Bangus Ala Pobre</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">235</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Callos</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">235</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Kare Kare</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">235</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Pinoy Fried Chicken</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">325</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
             </div>
-        </footer>
+        </div>
+
+        <div class="dishes drinks-and-extras">
+            <section>
+                <h1>Drinks and Extras</h1>
+            </section>
+
+            <div class="dishes__list">
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Home Made Gulaman</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">60</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">House Blend Iced Tea</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">60</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Rice</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">25</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Garlic Rice</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">30</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Garlic Bread</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">15</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Pita Bread</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">25</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Egg</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">20</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Sriracha Mayo Dip</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">10</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Tartar Sauce Dip</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">10</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+
+
+                <div class="dishes__dish">
+                    <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
+                    <h3 class="dishes__name">Garlic Yogurt Dip</h3>
+                    <h6 class="dishes__price-container">₱<span class="dishes__price">10</span></h6>
+                    <div class="dishes__amount">
+                        <button class="dishes__order dishes__order--sub">-</button>
+                        <input type="number" class="dishes__amount-value" value="0">
+                        <button class="dishes__order dishes__order--add">+</button>
+                    </div>
+                    <button class="dishes__add-to-cart">Add to cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer__contacts">
+            <h3 class="footer__follow-us">
+                Follow us
+            </h3>
+            <ul>
+                <li>
+                    <a class="footer__fb-link" href="https://www.facebook.com/ChefAfoodtrays" target="_blank"
+                        rel="noopener">
+                        Facebook page: <img class="footer__link-pic" src="media/facebook.png" alt="">
+                    </a>
+                </li>
+                <li>
+                    <a class="footer__ig-link" href="https://www.instagram.com/chefa.beam" target="_blank"
+                        rel="noopener">
+                        Instagram page: <img class="footer__link-pic" src="media/instagram.png" alt="">
+                    </a>
+                </li>
+            </ul>
+
+            <br>
+
+            <h3 class="footer__contact-us">
+                Contact us
+            </h3>
+            <ul>
+                <li>
+                    <h4 class="footer__contact-no">
+                        Contact No.: <span>+63 916 427 5197</span>
+                    </h4>
+                </li>
+                <li>
+                    <h4 class="footer__email">
+                        Email: <span>chefa@gmail.com</span>
+                    </h4>
+                </li>
+            </ul>
+        </div>
+        <div class="footer__brand">
+            <img class="footer__logo" src="media/icon.png" alt="">
+            <img class="footer__name" src="media/name-no-bg.png" alt="">
+            &copy; 2026
+        </div>
+        <div class="footer__nav">
+            <h3 class="footer__visit">
+                Visit Us
+            </h3>
+            <br>
+            <a href="https://maps.app.goo.gl/qWa8F74htxB3aomB9" target="_blank" rel="noopener">
+                <img class="footer__map" src="media/map.png" alt="">
+            </a>
+        </div>
+    </footer>
 
 
 
@@ -831,30 +836,30 @@
 
 
 
-        <div class="cart">
-            <h1 class="cart__label">
-                Orders
+    <div class="cart">
+        <h1 class="cart__label">
+            Orders
+        </h1>
+        <div class="cart__total">
+            <h2 class="total">Total: ₱<span id="sum-total">0</span></h2>
+        </div>
+        <div class="cart__buttons">
+            <button class="cart__clear-order">Clear Order</button>
+            <button class="cart__view-order">View Order</button>
+        </div>
+    </div>
+
+
+
+    <div class="cart-interface">
+        <div class="cart-interface-card">
+            <h1>
+                Cart
             </h1>
-            <div class="cart__total">
-                <h2 class="total">Total: ₱<span id="sum-total">0</span></h2> 
-            </div>
-            <div class="cart__buttons">
-                <button class="cart__clear-order">Clear Order</button>
-                <button class="cart__view-order">View Order</button>
-            </div>
+            <ul id="order-list">
+            </ul>
         </div>
-
-
-
-        <div class="cart-interface">
-            <div class="cart-interface-card">
-                <h1>
-                    Cart
-                </h1>
-                <ul id="order-list">
-                </ul>
-            </div>
-        </div>
+    </div>
 
 
 
@@ -864,10 +869,10 @@
 
 
 
-        <!-- Login/SignUp Popup Modal -->
-        <div id="authModal" class="auth_modal_display">
-            <div class="auth_modal_card">
-                <button id="closeAuthModal" class="auth_close_btn">&times;</button>
+    <!-- Login/SignUp Popup Modal -->
+    <div id="authModal" class="auth_modal_display">
+        <div class="auth_modal_card">
+            <button id="closeAuthModal" class="auth_close_btn">&times;</button>
 
             <!-- Left Side of Modal -->
             <div class="auth_left_modal">
@@ -877,245 +882,238 @@
 
                 <div class="tagline">
                     <span class="tagline-text">San Juan's Favorite Specials</span>
-                    </div>
-
-                    <h3 class="headline">Sign up today to order your first order!</h3>
-                    <p class="sub_headline">Save your delivery address, track orders, and unlock Chef A's special deals.</p>
                 </div>
 
-                <!-- Right Side of Modal -->
-                <div class="auth_right_modal">
+                <h3 class="headline">Sign up today to order your first order!</h3>
+                <p class="sub_headline">Save your delivery address, track orders, and unlock Chef A's special deals.</p>
+            </div>
 
-                    <!-- Welcome View -->
-                    <div id="authWelcomeView" class="auth_view active">
-                        <h2 class="auth_title">Welcome!</h2>
-                        <p class="auth_subtitle">Sign up or log in to continue!</p>
+            <!-- Right Side of Modal -->
+            <div class="auth_right_modal">
 
-                        <div class="auth_actions">
-                            <button type="button" id="showLoginBtn" class="btn_primary">Log in</button>
-                            <button type="button" id="showSignupBtn" class="btn_outline">Sign up</button>
+                <!-- Welcome View -->
+                <div id="authWelcomeView" class="auth_view active">
+                    <h2 class="auth_title">Welcome!</h2>
+                    <p class="auth_subtitle">Sign up or log in to continue!</p>
+
+                    <div class="auth_actions">
+                        <button type="button" id="showLoginBtn" class="btn_primary">Log in</button>
+                        <button type="button" id="showSignupBtn" class="btn_outline">Sign up</button>
+                    </div>
+
+                    <p class="auth_terms">
+                        By signing up, you agree to our <a href="#">Terms and Conditions</a> and <a href="#">Privacy
+                            Policy</a>.
+                    </p>
+                </div>
+
+                <!-- Log In Form View -->
+                <div id="authLoginView" class="auth_view">
+                    <button type="button" class="btn_back" data-target="authWelcomeView">&larr; Back</button>
+                    <h2 class="auth_title">Log in</h2>
+                    <p class="auth_subtitle">Enter your Chef A account details</p>
+
+                    <form id="loginForm" class="auth_form">
+                        <div class="input_group">
+                            <label for="loginEmail">Email address</label>
+                            <input type="email" id="loginEmail" placeholder="juandelacruz@gmail.com" required>
                         </div>
+                        <div class="input_group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn_primary">Log in</button>
+                    </form>
+                </div>
 
-                        <p class="auth_terms">
-                            By signing up, you agree to our <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>.
-                        </p>
-                    </div>
+                <!-- Sign Up Form View -->
+                <div id="authSignupView" class="auth_view">
+                    <button type="button" class="btn_back" data-target="authWelcomeView">&larr; Back</button>
+                    <h2 class="auth_title">Create account</h2>
+                    <p class="auth_subtitle">Join Chef A to order faster</p>
 
-                    <!-- Log In Form View -->
-                    <div id="authLoginView" class="auth_view">
-                        <button type="button" class="btn_back" data-target="authWelcomeView">&larr; Back</button>
-                        <h2 class="auth_title">Log in</h2>
-                        <p class="auth_subtitle">Enter your Chef A account details</p>
-
-                        <form id="loginForm" class="auth_form">
-                            <div class="input_group">
-                                <label for="loginEmail">Email address</label>
-                                <input type="email" id="loginEmail" placeholder="juandelacruz@gmail.com" required>
-                            </div>
-                            <div class="input_group">
-                                <label for="loginPassword">Password</label>
-                                <input type="password" id="loginPassword" placeholder="Enter your password" required>
-                            </div>
-                            <button type="submit" class="btn_primary">Log in</button>
-                        </form>
-                    </div>
-
-                    <!-- Sign Up Form View -->
-                    <div id="authSignupView" class="auth_view">
-                        <button type="button" class="btn_back" data-target="authWelcomeView">&larr; Back</button>
-                        <h2 class="auth_title">Create account</h2>
-                        <p class="auth_subtitle">Join Chef A to order faster</p>
-
-                        <form id="signupForm" class="auth_form">
-                            <div class="input_group">
-                                <label for="signupName">Full name</label>
-                                <input type="text" id="signupName" placeholder="Juan dela Cruz" required>
-                            </div>
-                            <div class="input_group">
-                                <label for="signupEmail">Email address</label>
-                                <input type="email" id="signupEmail" placeholder="juandelacruz@gmail.com" required>
-                            </div>
-                            <div class="input_group">
-                                <label for="signupPassword">Password</label>
-                                <input type="password" id="signupPassword" placeholder="Create a password" minlength="6" required>
-                            </div>
-                            <button type="submit" class="btn_primary">Sign up</button>
-                        </form>
-                    </div>
+                    <form id="signupForm" class="auth_form">
+                        <div class="input_group">
+                            <label for="signupName">Full name</label>
+                            <input type="text" id="signupName" placeholder="Juan dela Cruz" required>
+                        </div>
+                        <div class="input_group">
+                            <label for="signupEmail">Email address</label>
+                            <input type="email" id="signupEmail" placeholder="juandelacruz@gmail.com" required>
+                        </div>
+                        <div class="input_group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" placeholder="Create a password" minlength="6"
+                                required>
+                        </div>
+                        <button type="submit" class="btn_primary">Sign up</button>
+                    </form>
                 </div>
             </div>
         </div>
+    </div>
 
-        
 
-        <script>
-            // Single Elements
-            let valueInput = document.querySelector(".dishes__amount-value").value;
-            let displayTotal = document.getElementById("sum-total");
-            let sumTotal = 0;
-            
-            const subButton = document.querySelector(".dishes__order--sub");
-            const addButton = document.querySelector(".dishes__order--add");
-            const price = document.querySelector(".dishes__price").value;
-            const addToCart = document.querySelector(".dishes__add-to-cart");
-            const cart = document.querySelector(".cart");
-            
-            // Arrays
-            const subButtons = [...document.querySelectorAll(".dishes__order--sub")];
-            const addButtons = [...document.querySelectorAll(".dishes__order--add")];
-            const valuesInput = [...document.querySelectorAll(".dishes__amount-value")];
-            const prices = [...document.querySelectorAll(".dishes__price")];
-            const dishesList = [...document.querySelectorAll(".dishes__dish")];
-            const dishNames = [...document.querySelectorAll(".dishes__name")];
-            const addToCarts = [...document.querySelectorAll(".dishes__add-to-cart")];
-            const images = [...document.querySelectorAll(".dishes__media")];
-            
-            let currentCartMeals = [];
-            let currentCartPrices = [];
-            let currentCartQuantity = [];
-            let imageList = [];
 
-            // Visible Elements (cart)
-            const cartInterface = document.querySelector(".cart-interface");
-            const viewCartBtn = document.querySelector(".cart__view-order");
-            const clearCartBtn = document.querySelector(".cart__clear-order");
-            let orderList = document.getElementById("order-list");
-            
-            
-            
-            // ORDERING SYSTEM
+    <script>
+        // Single Elements
+        let displayTotal = document.getElementById("sum-total");
+        let sumTotal = 0;
+        const cart = document.querySelector(".cart");
 
-            for(let i = 0; i < dishesList.length; i++) {
-                dishesList[i].classList.add("dish" + i);
-                valuesInput[i].classList.add("group-in-dish" + i);
-                prices[i].classList.add("group-in-dish-price" + i);
-                addToCarts[i].classList.add("group-in-dish-add-to-cart" + i);
-                dishNames[i].classList.add("group-in-dish-name" + i)
-                images[i].classList.add("group-in-dish-image" + i)
-                
-                subButtons[i].setAttribute("onClick", "subQuantity('.group-in-dish" + i + "')" );
-                addButtons[i].setAttribute("onClick", "addQuantity('.group-in-dish" + i + "')" );
+        // Arrays
+        const subButtons = [...document.querySelectorAll(".dishes__order--sub")];
+        const addButtons = [...document.querySelectorAll(".dishes__order--add")];
+        const valuesInput = [...document.querySelectorAll(".dishes__amount-value")];
+        const prices = [...document.querySelectorAll(".dishes__price")];
+        const dishesList = [...document.querySelectorAll(".dishes__dish")];
+        const dishNames = [...document.querySelectorAll(".dishes__name")];
+        const addToCarts = [...document.querySelectorAll(".dishes__add-to-cart")];
+        const images = [...document.querySelectorAll(".dishes__media")];
 
-                addToCarts[i].setAttribute("onClick", "addToCartFunction('.group-in-dish-name" + i + "', '.group-in-dish-price" + i + "', '.group-in-dish" + i + "', '.group-in-dish-image" + i + "')");
+        let currentCartMeals = [];
+        let currentCartPrices = [];
+        let currentCartQuantity = [];
+        let imageList = [];
+
+        // Visible Elements (cart)
+        const cartInterface = document.querySelector(".cart-interface");
+        const viewCartBtn = document.querySelector(".cart__view-order");
+        const clearCartBtn = document.querySelector(".cart__clear-order");
+        let orderList = document.getElementById("order-list");
+
+        // ORDERING SYSTEM
+        for (let i = 0; i < dishesList.length; i++) {
+            dishesList[i].classList.add("dish" + i);
+            valuesInput[i].classList.add("group-in-dish" + i);
+            prices[i].classList.add("group-in-dish-price" + i);
+            addToCarts[i].classList.add("group-in-dish-add-to-cart" + i);
+            dishNames[i].classList.add("group-in-dish-name" + i);
+            images[i].classList.add("group-in-dish-image" + i);
+
+            subButtons[i].setAttribute("onclick", "subQuantity('.group-in-dish" + i + "')");
+            addButtons[i].setAttribute("onclick", "addQuantity('.group-in-dish" + i + "')");
+            addToCarts[i].setAttribute(
+                "onclick",
+                "addToCartFunction('.group-in-dish-name" + i + "', '.group-in-dish-price" + i + "', '.group-in-dish" + i + "', '.group-in-dish-image" + i + "')"
+            );
+        }
+
+        function syncCartStorage() {
+            const cartData = currentCartMeals.map((name, i) => ({
+                name,
+                quantity: currentCartQuantity[i]
+            }));
+            localStorage.setItem("cart", JSON.stringify(cartData));
+        }
+
+        function subQuantity(groupInDish) {
+            let currentValueInput = document.querySelector(groupInDish);
+            if (Number(currentValueInput.value) <= 0) {
+                currentValueInput.value = 0;
+            } else {
+                currentValueInput.value--;
+            }
+        }
+
+        function addQuantity(groupInDish) {
+            let currentValueInput = document.querySelector(groupInDish);
+            if (Number(currentValueInput.value) < 0) {
+                currentValueInput.value = 1;
+            } else {
+                currentValueInput.value++;
+            }
+        }
+
+        function addToCartFunction(dish, price, groupInDish, image) {
+            const dishName = document.querySelector(dish).innerHTML;
+            const dishPrice = Number(document.querySelector(price).innerHTML);
+            const currentValueInput = document.querySelector(groupInDish);
+            const qty = Number(currentValueInput.value);
+
+            if (qty <= 0) {
+                alert("Please set a number for orders");
+                return;
             }
 
+            const imageOfMeal = document.querySelector(image).getAttribute("src");
+            sumTotal += qty * dishPrice;
 
-            // Functions
-
-            function subQuantity(groupInDish) {
-                let currentValueInput = document.querySelector(groupInDish);
-                if (Number(currentValueInput.value) <= 0) {
-                    currentValueInput.value = 0;
-                } else {
-                    currentValueInput.value --;
-                };
-            };
-
-            function addQuantity(groupInDish) {
-                let currentValueInput = document.querySelector(groupInDish);
-                if (Number(currentValueInput.value) < 0) {
-                    currentValueInput.value = 1;
-                } else {
-                    currentValueInput.value ++;
-                }
-            };
-            
-            function addToCartFunction(dish, price, groupInDish, image) {
-                const dishName = document.querySelector(dish).innerHTML;
-                const dishPrice = Number(document.querySelector(price).innerHTML);
-                const currentValueInput = document.querySelector(groupInDish);
-                const currentSum = Number(currentValueInput.value) * dishPrice;
-
-                const imageOfMeal = document.querySelector(image).getAttribute('src');
-
-                sumTotal += currentSum;
-                
-                if (Number(currentValueInput.value) <= 0) {
-                    alert("Please set a number for orders")
-                } else if(currentCartMeals.includes(dishName)) {
-                    currentCartQuantity[currentCartMeals.indexOf(dishName)] += Number(currentValueInput.value);
-                    
-                    cart.classList.add("has-order");
-                    
-                    displayTotal.innerText = sumTotal;
-                    
-                    currentValueInput.value = 0;       
-                } else {
-                    currentCartMeals.push(dishName);
-                    currentCartPrices.push(dishPrice);
-                    currentCartQuantity.push(Number(currentValueInput.value));
-                    imageList.push(imageOfMeal)
-
-                    cart.classList.add("has-order");
-
-                    displayTotal.innerText = sumTotal;
-
-                    currentValueInput.value = 0;       
-                }
+            if (currentCartMeals.includes(dishName)) {
+                currentCartQuantity[currentCartMeals.indexOf(dishName)] += qty;
+            } else {
+                currentCartMeals.push(dishName);
+                currentCartPrices.push(dishPrice);
+                currentCartQuantity.push(qty);
+                imageList.push(imageOfMeal);
             }
 
-            // view cart functionality
-            viewCartBtn.addEventListener("click", function() {
-                cartInterface.classList.add("is-open");
-                renderOrders();
-            });
-            
-            clearCartBtn.addEventListener("click", function() {
-                currentCartMeals.length = 0;
-                currentCartPrices.length = 0;
-                currentCartQuantity.length = 0;
-                imageList.length = 0;
+            cart.classList.add("has-order");
+            displayTotal.innerText = sumTotal;
+            currentValueInput.value = 0;
+            syncCartStorage();
+        }
 
-                sumTotal = 0;
-                displayTotal.innerText = sumTotal;
+        viewCartBtn.addEventListener("click", function () {
+            cartInterface.classList.add("is-open");
+            renderOrders();
+        });
 
+        clearCartBtn.addEventListener("click", function () {
+            currentCartMeals.length = 0;
+            currentCartPrices.length = 0;
+            currentCartQuantity.length = 0;
+            imageList.length = 0;
+
+            sumTotal = 0;
+            displayTotal.innerText = sumTotal;
+            cart.classList.remove("has-order");
+            syncCartStorage();
+        });
+
+        cartInterface.onclick = (e) => {
+            if (e.target === cartInterface) {
+                cartInterface.classList.remove("is-open");
+            }
+        };
+
+        function renderOrders() {
+            orderList.innerHTML = "";
+            for (let i = 0; i < currentCartMeals.length; i++) {
+                let li = document.createElement("li");
+                li.classList.add("order", "order" + i);
+                li.innerHTML =
+                    '<img src="' + imageList[i] + '" alt="">' +
+                    '<h2 class="order__name">' + currentCartMeals[i] + "</h2>" +
+                    '<h3 class="order__price">₱' + currentCartPrices[i] + "</h3>" +
+                    '<h3 class="order__multiply">×</h3>' +
+                    '<h3 class="order__amount">' + currentCartQuantity[i] + "</h3>" +
+                    '<h3 class="order__equals">=</h3>' +
+                    '<h3 class="order__total">₱' + (currentCartQuantity[i] * currentCartPrices[i]) + "</h3>" +
+                    '<input type="image" src="media/bin.png" class="order__remove" onclick="removeOrder(' + i + ')">';
+                orderList.appendChild(li);
+            }
+        }
+
+        function removeOrder(index) {
+            sumTotal -= currentCartPrices[index] * currentCartQuantity[index];
+            displayTotal.innerText = sumTotal;
+
+            currentCartMeals.splice(index, 1);
+            currentCartPrices.splice(index, 1);
+            currentCartQuantity.splice(index, 1);
+            imageList.splice(index, 1);
+
+            syncCartStorage();
+
+            if (sumTotal === 0) {
+                cartInterface.classList.remove("is-open");
                 cart.classList.remove("has-order");
-            });
+            } else {
+                renderOrders();
+            }
+        }
+    </script>
+</body>
 
-            cartInterface.onclick = (e) => {
-                if (e.target === cartInterface) {
-                    cartInterface.classList.remove("is-open");
-                }
-            };
-
-            function renderOrders() {
-                orderList.innerHTML = '';
-                for (let i = 0; i < currentCartMeals.length; i++) {
-                    let li = document.createElement('li');
-                    li.classList.add('order');
-                    li.classList.add('order' + i);
-                    li.innerHTML = 
-                        '<img src="' + imageList[i] + '" alt="">'
-                        + '<h2 class="order__name">' + currentCartMeals[i] + '</h2>'
-                        + '<h3 class="order__price">₱' + currentCartPrices[i] + '</h3>'
-                        + '<h3 class="order__multiply">&times;</h3>'
-                        + '<h3 class="order__amount">' + currentCartQuantity[i] + '</h3>'
-                        + '<h3 class="order__equals">=</h3>'
-                        + '<h3 class="order__total">₱' + (currentCartQuantity[i] * currentCartPrices[i]) + '</h3>'
-                        + '<input type="image" src="media/bin.png" class="order__remove" onclick="removeOrder(' + i + ')"></input>'
-                        orderList.appendChild(li);
-                    }
-                    console.log(orderList.length)
-                };
-
-            function removeOrder(index) {
-
-                sumTotal -= (currentCartPrices[index] * currentCartQuantity[index])
-                displayTotal.innerText = sumTotal;
-
-                currentCartMeals.splice(index, 1);
-                currentCartPrices.splice(index, 1);
-                currentCartQuantity.splice(index, 1);
-                imageList.splice(index, 1);
-
-                if(sumTotal === 0){
-                    cartInterface.classList.remove("is-open");
-                    cart.classList.remove("has-order");
-                } else {
-                    renderOrders();
-                }
-            };
-
-        </script>
-    </body>
 </html>
