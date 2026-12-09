@@ -848,68 +848,276 @@ html.no-scroll, body.no-scroll {
 
 /* ---------- ABOUT US ---------- */
 
-.about-chefa {
-    padding: 0;
-    font-size: 1.1em;
-    text-align: justify;
+.about-body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f4f7f4 0%, #c8dec9 28%, #6a996e 62%, #3d6b42 100%);
+    background-attachment: fixed;
 }
 
-.about-chefa > h1, .about-chefa > p {
-    padding: 20px 5% 20px 5%;
-}
-
-.about-chefa__grid {
-    display: grid;
-    grid-template-columns: 50% 50%;
-    grid-template-rows: repeat(auto, 3);
-    WIDTH: 100%;
-}
-
-.about-chefa__grid > img {
+.about-page {
     width: 100%;
-    border: 15px solid #137535;
-    border-radius: 5px;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 50px 36px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
 }
 
-.about-chefa__grid > p {
-    padding: 50px
+.about-page h1,
+.about-page h2,
+.about-page h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #143d1d;
+    margin: 0;
 }
 
-.p1 {
-    grid-row: 1 /span 1;
-    grid-column: 2 /span 1;
+/* Section 1: Hero */
+.about-hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 40px;
 }
 
-.p2 {
-    grid-row: 2 /span 1;
-    grid-column: 1 /span 1;
+.about-hero__text h1 {
+    font-size: 48px;
+    line-height: 1.12;
+    margin-bottom: 18px;
 }
 
-.p3 {
-    grid-row: 3 /span 1;
-    grid-column: 2 /span 1;
+.about-hero__text p {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #1f2e22;
+    margin: 0;
 }
 
-
-
-.pic1 {
-    grid-row: 1 /span 1;
-    grid-column: 1 /span 1;
-    border-left: 0;
+.about-hero__logo {
+    display: flex;
+    justify-content: center;
 }
 
-.pic2 {
-    grid-row: 2 /span 1;
-    grid-column: 2 /span 1;
-    border-right: 0;
+.about-hero__logo img {
+    width: 220px;
+    height: 220px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.16));
 }
 
-.pic3 {
-    grid-row: 3 /span 1;
-    grid-column: 1 /span 1;
-    border-left: 0;
+/* Section 2: Our Story */
+.about-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 44px;
 }
 
+.about-story__image {
+    width: 100%;
+    height: 250px;
+    background: #eef3ed;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.about-story__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.about-story__text {
+    text-align: center;
+    padding: 0 12px;
+}
+
+.about-story__text h2 {
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+
+.about-story__text p {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #1d2b1f;
+    margin: 0;
+}
+
+/* Section 3: Our Values */
+.about-values h2,
+.about-restaurant h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.value-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px 22px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.value-card__icon {
+    width: 36px;
+    height: 36px;
+    color: #111111;
+    margin-bottom: 4px;
+}
+
+.value-card__icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.value-card h3 {
+    font-size: 19px;
+}
+
+.value-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #555555;
+    margin: 0;
+}
+
+/* Section 4: Our Restaurant */
+.restaurant-gallery {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    grid-template-rows: 155px 155px;
+    gap: 16px;
+}
+
+.gallery-box {
+    background: #eef3ed;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+
+.gallery-box--large {
+    grid-row: 1 / span 2;
+}
+
+.gallery-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Section 5: Visit Chef A */
+.about-visit {
+    display: grid;
+    grid-template-columns: 0.9fr 1.4fr;
+    align-items: center;
+    gap: 36px;
+    padding-top: 12px;
+}
+
+.visit-info h2 {
+    font-size: 30px;
+    color: #111111;
+    margin-bottom: 18px;
+}
+
+.visit-block {
+    margin-bottom: 14px;
+}
+
+.visit-block h4 {
+    font-size: 13px;
+    font-weight: bold;
+    color: #111111;
+    margin: 0 0 3px;
+}
+
+.visit-block p {
+    font-size: 13px;
+    line-height: 1.45;
+    color: #eaf2eb;
+    margin: 0;
+}
+
+.visit-socials {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.visit-socials img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+}
+
+.visit-x-icon {
+    font-size: 22px;
+    line-height: 1;
+    color: #111111;
+}
+
+.visit-map a {
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.visit-map img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    display: block;
+}
+
+/* About Page Centered Footer */
+footer.about-footer {
+    margin: 0;
+    width: 100%;
+    background: #9f9f9f;
+    padding: 26px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.about-footer__logo {
+    height: 86px;
+    width: auto;
+    object-fit: contain;
+}
+
+.about-footer__name {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+}
+
+.about-footer__copy {
+    margin: 4px 0 0;
+    font-size: 11px;
+    color: #222222;
+}
 
 /* ---------- CART & ORDER SUCCESS PAGE ---------- */
 
