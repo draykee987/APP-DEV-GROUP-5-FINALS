@@ -40,43 +40,6 @@
     .order__name, .order__price, .order__multiply, .order__amount, .order__equals, .order__total, .order__remove {
         font-size: 15px;
     }
-    
-    .order__name {
-        text-align: left;
-        width: 100%;
-        grid-column: 2 / span 1;
-        
-    }
-    
-    .order__price {
-        grid-column: 3 / span 1;
-        
-    }
-    
-    .order__multiply {
-        grid-column: 4 / span 1;
-        
-    }
-    
-    .order__amount {
-        grid-column: 5 / span 1;
-        
-    }
-    
-    .order__equals {
-        grid-column: 6 / span 1;
-        
-    }
-    
-    .order__total {
-        grid-column: 7 / span 1;
-        
-    }
-    
-    .order__remove {
-        grid-column: 8 / span 1;
-        height: 30px;
-    }
 }
 
 @media only screen and (min-width: 768px) {
@@ -119,42 +82,6 @@
         box-shadow: 0 10px 10px rgba(0, 0, 0, 0.3);
         margin: 0 0 30px 0;
         align-content: middle;
-    }
-
-    .order > img {
-        height: 60px;
-        grid-column: 1 / span 1;
-    }
-
-    .order__name {
-        text-align: left;
-        width: 100%;
-        grid-column: 2 / span 1;
-    }
-
-    .order__price {
-        grid-column: 3 / span 1;
-    }
-
-    .order__multiply {
-        grid-column: 4 / span 1;
-    }
-
-    .order__amount {
-        grid-column: 5 / span 1;
-    }
-
-    .order__equals {
-        grid-column: 6 / span 1;
-    }
-
-    .order__total {
-        grid-column: 7 / span 1;
-    }
-
-    .order__remove {
-        grid-column: 8 / span 1;
-        height: 30px;
     }
 }
 
