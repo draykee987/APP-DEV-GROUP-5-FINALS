@@ -7,13 +7,14 @@ CREATE TABLE CUSTOMER(
     CUS_FNAME VARCHAR(55) NOT NULL,
     CUS_MI CHAR(2) NULL,
     CUS_LNAME VARCHAR(20) NOT NULL,
-    CUS_CONTACT VARCHAR(11) NOT NULL UNIQUE,
-    CUS_STREET VARCHAR(55) NOT NULL,
-    CUS_BARANGAY VARCHAR(55) NOT NULL,
-    CUS_CITY VARCHAR(55) NOT NULL,
-    CUS_ZIPCODE CHAR(4) NOT NULL,
+    CUS_CONTACT VARCHAR(11) NULL UNIQUE,
+    CUS_STREET VARCHAR(55) NULL,
+    CUS_BARANGAY VARCHAR(55) NULL,
+    CUS_CITY VARCHAR(55) NULL,
+    CUS_ZIPCODE CHAR(4) NULL,
     CUS_EMAIL VARCHAR(55) NOT NULL UNIQUE,
-    CONSTRAINT CHK_CUS_CONTACT CHECK (CUS_CONTACT LIKE '09_________'),
+    CUS_PASSWORD VARCHAR(255) NOT NULL,
+    CONSTRAINT CHK_CUS_CONTACT CHECK (CUS_CONTACT IS NULL OR CUS_CONTACT LIKE '09_________'),
     CONSTRAINT CHK_CUS_EMAIL CHECK (CUS_EMAIL LIKE '%_@__%.__%')
 );
 
@@ -59,7 +60,9 @@ CREATE TABLE ORDERS(
     CUS_ID VARCHAR(8) NOT NULL,
     ORDER_DATE DATE NOT NULL DEFAULT (CURDATE()),
     ORDER_STATUS ENUM('COMPLETED', 'PENDING', 'CANCELLED') NOT NULL,
-    ORDER_TYPE ENUM('Dine-in', 'Takeout') NOT NULL,
+    ORDER_TYPE ENUM('Dine-in', 'Takeout', 'Delivery') NOT NULL,
+    DELIVERY_FEE DECIMAL(10,2) NOT NULL DEFAULT 0,
+    DELIVERY_ADDRESS VARCHAR(255) NULL,
     FOREIGN KEY (CUS_ID) REFERENCES CUSTOMER (CUS_ID)
 		ON UPDATE CASCADE
 		ON DELETE RESTRICT
@@ -91,12 +94,14 @@ DELIMITER ;
 CREATE TABLE MENU_ITEM(
 	ITEM_ID VARCHAR(8) NOT NULL PRIMARY KEY,
     ITEM_NAME VARCHAR(55) NOT NULL UNIQUE,
+    ITEM_CATEGORY ENUM('Barkada Bites', 'Rice Meals', 'Pasta Twists', 'Specials', 'Drinks and Extras') NOT NULL,
     ITEM_DESCRIPTION VARCHAR(255) NOT NULL,
     ITEM_PRICE DECIMAL(10,2) NOT NULL CHECK (ITEM_PRICE > 0),
     ITEM_STATUS ENUM('Available', 'Unavailable') NOT NULL DEFAULT 'Available'
 );
 
 CREATE INDEX IDX_ITEM_STATUS ON MENU_ITEM (ITEM_STATUS);
+CREATE INDEX IDX_ITEM_CATEGORY ON MENU_ITEM (ITEM_CATEGORY);
 
 DELIMITER //
 CREATE TRIGGER TRG_ITEM_ID
@@ -113,64 +118,64 @@ BEGIN
 END //
 DELIMITER ;
 
-INSERT INTO MENU_ITEM (ITEM_ID, ITEM_NAME, ITEM_DESCRIPTION, ITEM_PRICE, ITEM_STATUS) VALUES 
-    ('', 'Potato Wedges', 'Thin cut breaded and fried potato slices.', 155.00, 'Available'),
-	('', 'Chicken Quesadilla', 'Chicken with tomato sauce and cheese wrapped in pita bread.', 165.00, 'Available'),
-	('', 'Sausage Quesadilla', 'Hungarian sausage with tomato sauce and cheese wrapped in pita bread.', 165.00, 'Available'),
-	('', 'Buttered Chicken', 'Deep fried chicken based in butter.', 175.00, 'Available'),
-	('', 'Chicken & Chips', 'Fried chicken bites with potato wedges.', 175.00, 'Available'),
-	('', 'Dinakdakan', 'Classic Pinoy-style dinakdakan.', 175.00, 'Available'),
-	('', 'Fish & Chips', 'Boneless fish with potato wedges.', 175.00, 'Available'),
-	('', 'Sisig', 'Classic Pinoy sisig.', 175.00, 'Available'),
-	('', "Tokwa't Baboy", 'Fried pork and tofu mix.', 175.00, 'Available'),
-	('', 'Beef Quesadilla', 'Beef with tomato sauce and cheese wrapped in pita bread.', 185.00, 'Available'),
-	('', 'Calamares', 'Fried breaded squid.', 185.00, 'Available'),
-	('', 'Cheesy Beef Nachos', 'Nachos with cheese and ground beef.', 185.00, 'Available'),
-	('', 'Pork Tofu Con Tausi', 'Filipino-Chinese style braised pork and tofu.', 185.00, 'Available'),
-	('', 'Beef Salpicao', 'Seared beef sirloin.', 195.00, 'Available'),
-	('', 'Salted Egg Chicken Poppers', 'Fried chicken bites covered in salted egg powder.', 195.00, 'Available'),
-	('', 'Potato Wedges Overload', 'Thin cut breaded and fried potato slices with jalepeños and cheese sauce.', 195.00, 'Available'),
-	('', 'Lemon Butter Shrimp', 'Shrimp ', 205.00, 'Available'),
-	('', 'Gambas', 'Soft fried shrimp.', 205.00, 'Available'),
-    ('', 'Chicken Karaage', 'Japanese-style boneless fried chicken with rice', 155.00, 'Available'),
-	('', 'Fish Tempura', 'Boneless fried cream dori with rice', 165.00, 'Available'),
-	('', 'Garlic Sausage', 'Italian garlic sausage with rice', 165.00, 'Available'),
-	('', 'Sweet & Sour Fish', 'Fish Fillet seared in sweet pepper sauce with rice.', 165.00, 'Available'),
-	('', 'Sweet Chili Pork', 'Pork braised in salt, pepper, and chili sauce.', 165.00, 'Available'),
-	('', 'Chicken Teriyaki', 'Japanese-style fried chicken.', 175.00, 'Available'),
-	('', 'Fried Chicken', 'Pinoy-style fried chicken with fried egg and rice.', 175.00, 'Available'),
-	('', 'Lechon Macau Pares', 'Pares style pork chop.', 175.00, 'Available'),
-	('', 'Pork Steak', 'Pork braised in fish sauce and vinegar with rice.', 175.00, 'Available'),
-	('', 'Pork Tonkatsu', 'Japanese style breaded pork with rice.', 175.00, 'Available'),
-	('', 'Loco Moco', 'Beef burger steak with rice.', 185.00, 'Available'),
-	('', 'Salted Egg Chicken', 'Fried chicken with salted egg powder with rice.', 185.00, 'Available'),
-	('', 'Roastbeef', 'Classic Pinoy-style roasted beef.', 205.00, 'Available'),
-    ('', 'Bacon Mac & Cheese', 'Classic macaroni and bacon bits with cheese sauce.', 185.00, 'Available'),
-	('', 'Chicken & Mushroom', 'Pasta with sliced chicken and musshroom.', 185.00, 'Available'),
-	('', 'Spicy Sausage', 'Pasta with Hungarian-style sausage.', 185.00, 'Available'),
-	('', 'Aglio Olio', 'Pasta with virgin olive oil.', 195.00, 'Available'),
-	('', 'Beef & Mushroom', 'Pasta with beef and mushroom served with creamy sauce.', 195.00, 'Available'),
-	('', 'Beef & Sausage', 'Pasta with braised beef and Hungarian-style sausage.', 195.00, 'Available'),
-	('', 'Aligue & Shrimp', 'Pasta with shrimp and seafood creamy sauce.', 205.00, 'Available'),
-	('', 'Truffle Pasta', 'Pasta with mushroom and truffle paste and white sauce.', 225.00, 'Available'),
-    ('', 'Chopsuey', 'Vegetable mix with chosuey sauce.', 155.00, 'Available'),
-	('', 'Pancit Canton', 'Classic Pinoy-style pancit with vegetables.', 155.00, 'Available'),
-	('', 'Sweet & Sour Fish Fillet', 'Fish Fillet seared in sweet pepper sauce.', 215.00, 'Available'),
-	('', 'Lechon Paksiw', 'Classic Pinoy-style lechon paksiw.', 225.00, 'Available'),
-	('', 'Bangus Ala Pobre', 'Opened Pinoy-style fried bangus', 235.00, 'Available'),
-	('', 'Callos', 'Tender beef stew.', 235.00, 'Available'),
-	('', 'Kare Kare', 'Classic Pinoy kare kare', 235.00, 'Available'),
-	('', 'Pinoy Fried Chicken', 'Two pieces of fried chicken with potato wedges.', 325.00, 'Available'),
-   	('', 'Rice', 'Steamed White Rice', 25.00, 'Available'),
-	('', 'Garlic Rice', 'Gralic fried rice.', 30.00, 'Available'),
-	('', 'Garlic Bread', '', 15.00, 'Available'),
-	('', 'Pita Bread', '', 25.00, 'Available'),
-	('', 'Egg', 'Fried egg', 20.00, 'Available'),
-	('', 'Sriracha Mayo Dip', 'Sauce', 10.00, 'Available'),
-    ('', 'Tartar Sauce Dip', 'Sauce', 10.00, 'Available'),
-    ('', 'Garlic Yogurt Dip', 'Sauce', 10.00, 'Available'),
-	('', 'Home Made Gulaman', '', 60.00, 'Available'),
-	('', 'House Blend Iced Tea', '', 60.00, 'Available');
+INSERT INTO MENU_ITEM (ITEM_ID, ITEM_NAME, ITEM_CATEGORY, ITEM_DESCRIPTION, ITEM_PRICE, ITEM_STATUS) VALUES 
+    ('', 'Potato Wedges', 'Barkada Bites', 'Thin cut breaded and fried potato slices.', 155.00, 'Available'),
+	('', 'Chicken Quesadilla', 'Barkada Bites', 'Chicken with tomato sauce and cheese wrapped in pita bread.', 165.00, 'Available'),
+	('', 'Sausage Quesadilla', 'Barkada Bites', 'Hungarian sausage with tomato sauce and cheese wrapped in pita bread.', 165.00, 'Available'),
+	('', 'Buttered Chicken', 'Barkada Bites', 'Deep fried chicken based in butter.', 175.00, 'Available'),
+	('', 'Chicken & Chips', 'Barkada Bites', 'Fried chicken bites with potato wedges.', 175.00, 'Available'),
+	('', 'Dinakdakan', 'Barkada Bites', 'Classic Pinoy-style dinakdakan.', 175.00, 'Available'),
+	('', 'Fish & Chips', 'Barkada Bites', 'Boneless fish with potato wedges.', 175.00, 'Available'),
+	('', 'Sisig', 'Barkada Bites', 'Classic Pinoy sisig.', 175.00, 'Available'),
+	('', "Tokwa't Baboy", 'Barkada Bites', 'Fried pork and tofu mix.', 175.00, 'Available'),
+	('', 'Beef Quesadilla', 'Barkada Bites', 'Beef with tomato sauce and cheese wrapped in pita bread.', 185.00, 'Available'),
+	('', 'Calamares', 'Barkada Bites', 'Fried breaded squid.', 185.00, 'Available'),
+	('', 'Cheesy Beef Nachos', 'Barkada Bites', 'Nachos with cheese and ground beef.', 185.00, 'Available'),
+	('', 'Pork Tofu Con Tausi', 'Barkada Bites', 'Filipino-Chinese style braised pork and tofu.', 185.00, 'Available'),
+	('', 'Beef Salpicao', 'Barkada Bites', 'Seared beef sirloin.', 195.00, 'Available'),
+	('', 'Salted Egg Chicken Poppers', 'Barkada Bites', 'Fried chicken bites covered in salted egg powder.', 195.00, 'Available'),
+	('', 'Potato Wedges Overload', 'Barkada Bites', 'Thin cut breaded and fried potato slices with jalepeños and cheese sauce.', 195.00, 'Available'),
+	('', 'Lemon Butter Shrimp', 'Barkada Bites', 'Shrimp ', 205.00, 'Available'),
+	('', 'Gambas', 'Barkada Bites', 'Soft fried shrimp.', 205.00, 'Available'),
+    ('', 'Chicken Karaage', 'Rice Meals', 'Japanese-style boneless fried chicken with rice', 155.00, 'Available'),
+	('', 'Fish Tempura', 'Rice Meals', 'Boneless fried cream dori with rice', 165.00, 'Available'),
+	('', 'Garlic Sausage', 'Rice Meals', 'Italian garlic sausage with rice', 165.00, 'Available'),
+	('', 'Sweet & Sour Fish', 'Rice Meals', 'Fish Fillet seared in sweet pepper sauce with rice.', 165.00, 'Available'),
+	('', 'Sweet Chili Pork', 'Rice Meals', 'Pork braised in salt, pepper, and chili sauce.', 165.00, 'Available'),
+	('', 'Chicken Teriyaki', 'Rice Meals', 'Japanese-style fried chicken.', 175.00, 'Available'),
+	('', 'Fried Chicken', 'Rice Meals', 'Pinoy-style fried chicken with fried egg and rice.', 175.00, 'Available'),
+	('', 'Lechon Macau Pares', 'Rice Meals', 'Pares style pork chop.', 175.00, 'Available'),
+	('', 'Pork Steak', 'Rice Meals', 'Pork braised in fish sauce and vinegar with rice.', 175.00, 'Available'),
+	('', 'Pork Tonkatsu', 'Rice Meals', 'Japanese style breaded pork with rice.', 175.00, 'Available'),
+	('', 'Loco Moco', 'Rice Meals', 'Beef burger steak with rice.', 185.00, 'Available'),
+	('', 'Salted Egg Chicken', 'Rice Meals', 'Fried chicken with salted egg powder with rice.', 185.00, 'Available'),
+	('', 'Roastbeef', 'Rice Meals', 'Classic Pinoy-style roasted beef.', 205.00, 'Available'),
+    ('', 'Bacon Mac & Cheese', 'Pasta Twists', 'Classic macaroni and bacon bits with cheese sauce.', 185.00, 'Available'),
+	('', 'Chicken & Mushroom', 'Pasta Twists', 'Pasta with sliced chicken and musshroom.', 185.00, 'Available'),
+	('', 'Spicy Sausage', 'Pasta Twists', 'Pasta with Hungarian-style sausage.', 185.00, 'Available'),
+	('', 'Aglio Olio', 'Pasta Twists', 'Pasta with virgin olive oil.', 195.00, 'Available'),
+	('', 'Beef & Mushroom', 'Pasta Twists', 'Pasta with beef and mushroom served with creamy sauce.', 195.00, 'Available'),
+	('', 'Beef & Sausage', 'Pasta Twists', 'Pasta with braised beef and Hungarian-style sausage.', 195.00, 'Available'),
+	('', 'Aligue & Shrimp', 'Pasta Twists', 'Pasta with shrimp and seafood creamy sauce.', 205.00, 'Available'),
+	('', 'Truffle Pasta', 'Pasta Twists', 'Pasta with mushroom and truffle paste and white sauce.', 225.00, 'Available'),
+    ('', 'Chopsuey', 'Specials', 'Vegetable mix with chosuey sauce.', 155.00, 'Available'),
+	('', 'Pancit Canton', 'Specials', 'Classic Pinoy-style pancit with vegetables.', 155.00, 'Available'),
+	('', 'Sweet & Sour Fish Fillet', 'Specials', 'Fish Fillet seared in sweet pepper sauce.', 215.00, 'Available'),
+	('', 'Lechon Paksiw', 'Specials', 'Classic Pinoy-style lechon paksiw.', 225.00, 'Available'),
+	('', 'Bangus Ala Pobre', 'Specials', 'Opened Pinoy-style fried bangus', 235.00, 'Available'),
+	('', 'Callos', 'Specials', 'Tender beef stew.', 235.00, 'Available'),
+	('', 'Kare Kare', 'Specials', 'Classic Pinoy kare kare', 235.00, 'Available'),
+	('', 'Pinoy Fried Chicken', 'Specials', 'Two pieces of fried chicken with potato wedges.', 325.00, 'Available'),
+   	('', 'Home Made Gulaman', 'Drinks and Extras', '', 60.00, 'Available'),
+	('', 'House Blend Iced Tea', 'Drinks and Extras', '', 60.00, 'Available'),
+	('', 'Rice', 'Drinks and Extras', 'Steamed White Rice', 25.00, 'Available'),
+	('', 'Garlic Rice', 'Drinks and Extras', 'Gralic fried rice.', 30.00, 'Available'),
+	('', 'Garlic Bread', 'Drinks and Extras', '', 15.00, 'Available'),
+	('', 'Pita Bread', 'Drinks and Extras', '', 25.00, 'Available'),
+	('', 'Egg', 'Drinks and Extras', 'Fried egg', 20.00, 'Available'),
+	('', 'Sriracha Mayo Dip', 'Drinks and Extras', 'Sauce', 10.00, 'Available'),
+    ('', 'Tartar Sauce Dip', 'Drinks and Extras', 'Sauce', 10.00, 'Available'),
+    ('', 'Garlic Yogurt Dip', 'Drinks and Extras', 'Sauce', 10.00, 'Available');
 
 CREATE TABLE ORDER_DETAIL(
 	ORDER_DETAIL_ID VARCHAR(8) NOT NULL PRIMARY KEY,
@@ -250,31 +255,7 @@ BEGIN
     FROM ORDER_DETAIL
     WHERE ORDER_ID = NEW.ORDER_ID;
     
-    SET NEW.PAYMENT_AMOUNT = TOTAL_BILL;
-END //
-DELIMITER ;
-
-ALTER TABLE CUSTOMER
-  ADD CUS_PASSWORD VARCHAR(255) NOT NULL,
-  ADD CUS_ROLE ENUM('customer','admin') NOT NULL DEFAULT 'customer',
-  MODIFY CUS_CONTACT VARCHAR(11) NULL,
-  MODIFY CUS_STREET VARCHAR(55) NULL,
-  MODIFY CUS_BARANGAY VARCHAR(55) NULL,
-  MODIFY CUS_CITY VARCHAR(55) NULL,
-  MODIFY CUS_ZIPCODE CHAR(4) NULL;
-
-ALTER TABLE ORDERS
-  MODIFY ORDER_TYPE ENUM('Dine-in','Takeout','Delivery') NOT NULL,
-  ADD DELIVERY_FEE DECIMAL(10,2) NOT NULL DEFAULT 0;
-
-DROP TRIGGER TRG_PAYMENT_AMOUNT;
-DELIMITER //
-CREATE TRIGGER TRG_PAYMENT_AMOUNT BEFORE INSERT ON PAYMENT
-FOR EACH ROW
-BEGIN
-  SET NEW.PAYMENT_AMOUNT =
-    (SELECT IFNULL(SUM(ORDER_QUANTITY * ORDER_PRICE), 0)
-       FROM ORDER_DETAIL WHERE ORDER_ID = NEW.ORDER_ID)
-    + (SELECT DELIVERY_FEE FROM ORDERS WHERE ORDER_ID = NEW.ORDER_ID);
+    SET NEW.PAYMENT_AMOUNT = TOTAL_BILL
+        + (SELECT DELIVERY_FEE FROM ORDERS WHERE ORDER_ID = NEW.ORDER_ID);
 END //
 DELIMITER ;
