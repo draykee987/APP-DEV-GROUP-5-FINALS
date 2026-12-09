@@ -21,7 +21,7 @@ h1, h2, h3, h4, h5, h6 {
     place-items: center;
 }
 
-button, a {
+button, a, input[type="value"] {
     cursor: pointer;
 }
 
@@ -45,7 +45,7 @@ header {
     top: -70px;
     z-index: 1;
     display: grid;
-    grid-template-columns: 100px auto repeat(3, 15%) auto;
+    grid-template-columns: 100px auto repeat(3, 15%) auto 100px;
     grid-template-rows: 80% 20%;
     will-change: background;
 }
@@ -55,7 +55,7 @@ header {
     object-fit: scale-down;
     position: sticky;
     top: 0px;
-    grid-column: 1;
+    grid-column: 1 / span 1;
     grid-row-start: 3;
     grid-row-end: 1;
     z-index: 2;
@@ -64,7 +64,7 @@ header {
 }
 
 .header__name {
-    grid-column-start: 1;
+    grid-column-start: 3;
     grid-column-end: 6;
     grid-row: 1;
     width: 100%;
@@ -78,7 +78,7 @@ header {
 .header__home, 
 .header__store,
 .header__about-us {
-    grid-row: 2;
+    grid-row: 2 / span 1;
     width: auto;
     text-decoration: bold;
     color: black;
@@ -91,54 +91,45 @@ header {
 }
 
 .header__padding1 {
-    grid-column: 2;
+    grid-column: 2 / span 1;
 }
 
 .header__home {
-    grid-column: 3;
+    grid-column: 3 / span 1;
 }
 
 .header__store {
-    grid-column: 4;
+    grid-column: 4 / span 1;
 }
 
 .header__about-us {
-    grid-column: 5;
+    grid-column: 5 / span 1;
 }
 
 
 .header__padding2 {
-    grid-column: 6;
-    grid-row-start: 1;
-    grid-row-end: 3;
-    display: flex;
-    justify-content: center;
-    align-content: center;
+    grid-column: 6 / span 1;
 }
 
-/* <img> */
 .header__account {
     width: 100%;
     height: 100%;
     z-index: 1;
-    /* take note of z-index <a> > <img> */
-}
-
-/* <a> */
-#accountBtn {
+    grid-column: 7 / span 1;
+    grid-row-start: 1;
+    grid-row-end: 3;
     width: 30px;
     height: 30px;
     justify-self: center;
     align-self: center;
     cursor: pointer;
     z-index: 2; 
-    /* take note of z-index <a> > <img> */
+    /* take note of z-index <a> (>) <img> */
 }
 
 ::-webkit-scrollbar{
     display: none;
 }
-
 
 footer {
     margin: 100px 0 0 0;
@@ -226,152 +217,6 @@ footer a {
 
 .footer__map {
     height: 50px;
-}
-
-
-/* ---------- SIGN IN ---------- */
-
-.sign-in {
-    background: transparent;
-    padding: 30px;
-    /* box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); */
-    width: 45vw;
-    height: 300px;
-    align-self: center;
-    margin: 0 20px 0 0;
-}
-
-.sign-in h2 {
-    margin-bottom: 20px;
-}
-
-.sign-in label {
-    width: auto;
-}
-
-.sign-in input {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid;
-    border-radius: 5px;
-    outline: none;
-    margin-bottom: 10px;
-}
-
-.sign-in button {
-    width: 100%;
-    padding: 10px;
-    background: #137535;
-    color: white;
-    font-weight: bold;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.sign-in small {
-    margin-top: 0;
-    justify-self: right;
-}
-
-.sign-in a {
-    justify-self: right;
-}
-
-.sign-in .text-muted {
-
-}
-
-.has-account, .no-account{
-    color: black;
-}
-
-.has-account > a, .no-account > a {
-    text-decoration: none;
-    color: #137535;
-}
-
-/* ---------- LOGIN ---------- */
-
-.logsignin {
-    margin: 20px 0 0 0;
-    width: 100%;
-    height: 100px;
-    display: grid;
-    grid-template-columns: 100px 200px;
-}
-
-.logsignin > img {
-    height: 100px;
-}
-
-.logsignin__logo {
-    grid-column-start: 1;
-    grid-column-end: 2;
-}
-
-.logsignin__name {
-    grid-column-start: 2;
-    grid-column-end: 3;
-}
-
-.form-container {
-    display: flex;
-    justify-content: right;
-    width: 100vw;
-    height: 100vh;
-}
-
-.login {
-    background: transparent;
-    padding: 30px;
-    /* box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); */
-    width: 45vw;
-    height: 300px;
-    align-self: center;
-    margin: 0 20px 0 0;
-}
-
-.login > h2 {
-    margin-bottom: 20px;
-    width: 100%;
-    text-align: center;
-}
-
-.login > h5 {
-    color: #808080;
-    font-weight: normal;
-    text-align: center;
-}
-
-.login label {
-    width: auto;
-}
-
-.login input {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid;
-    border-radius: 5px;
-    outline: none;
-    margin-bottom: 10px;
-}
-
-.login button {
-    width: 100%;
-    padding: 10px;
-    background: #137535;
-    color: white;
-    font-weight: bold;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.login a {
-    justify-self: right;
 }
 
 /* ---------- HOME ---------- */
@@ -482,27 +327,19 @@ footer a {
     width: 100%
 }
 
-.dishes h1, .dishes h2 {
-    text-align: center;
-}
-
 .dishes h1 {
-    margin-bottom: 0px;
-    font-size: 2em;
-    background: green;
-    padding: 10px;
-}
-
-.dishes h2 {
-    margin-top: 0px;
+    margin-top: 50px;
     background: rgba(255, 255, 255, 0.3);
     height: 70px;
+    text-align: center;
     text-align: middle;
+    width: auto;
+    border-radius: 10px;
 }
 
 .dishes__list {
     margin: 0;
-    padding: 0 calc(100vw - (2in * 3 + 5in));
+    padding: 0 25vw;
     display: flex;
     gap: 20px 70px;
     justify-content: space-around;
@@ -1030,6 +867,12 @@ html.no-scroll, body.no-scroll {
 
 .about-chefa__grid > img {
     width: 100%;
+    border: 15px solid #137535;
+    border-radius: 5px;
+}
+
+.about-chefa__grid > p {
+    padding: 50px
 }
 
 .p1 {
@@ -1047,35 +890,28 @@ html.no-scroll, body.no-scroll {
     grid-column: 2 /span 1;
 }
 
+
+
 .pic1 {
     grid-row: 1 /span 1;
     grid-column: 1 /span 1;
+    border-left: 0;
 }
 
 .pic2 {
     grid-row: 2 /span 1;
     grid-column: 2 /span 1;
+    border-right: 0;
 }
 
 .pic3 {
     grid-row: 3 /span 1;
     grid-column: 1 /span 1;
+    border-left: 0;
 }
 
 
 /* ---------- CART & ORDER SUCCESS PAGE ---------- */
-
-.header__padding2 {
-    grid-column: 7;
-    grid-row-start: 1;
-    grid-row-end: 3;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-    position: relative;
-    z-index: 3;
-}
 
 .header__cart-link {
     width: 30px;

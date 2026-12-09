@@ -31,6 +31,7 @@ app.get("/api/menu", async (req, res) => {
         res.status(500).send("Database error");
     }
 });
+
 app.post("/api/signup", async (req, res) => {
     try {
         const { firstName, lastName, email, password } = req.body;
