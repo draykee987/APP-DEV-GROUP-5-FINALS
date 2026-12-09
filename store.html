@@ -10,6 +10,14 @@
             body {
                 background-image: linear-gradient(to bottom, white, #147636 );
             }
+
+            .order-list{
+                list-style-type: none;
+                list-style: none;
+                padding: 0;
+                padding-left: 0;
+                margin: 0;
+            }
         </style>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,6 +41,31 @@
         
         <div class="dishes">
             <div class="dishes__ad">
+
+                <div id="carousel" class="hero-carousel">
+                    <button class="carousel__button carousel__button--left">&lt;</button>
+                    <div class="carousel__track-container">
+                        <ul class="carousel__track">
+                            <li class="carousel__slide current-slide">
+                                <img class="carousel__image" src="media/6-nobg.png" alt="Chef A Special Dish 1">
+                            </li>
+                            <li class="carousel__slide">
+                                <img class="carousel__image" src="media/7-nobg.png" alt="Chef A Special Dish 2">
+                            </li>
+                            <li class="carousel__slide">
+                                <img class="carousel__image" src="media/8-nobg.png" alt="Chef A Special Dish 3">
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <button class="carousel__button carousel__button--right">&gt;</button>
+                    
+                    <div class="carousel__nav">
+                        <div class="carousel__indicator current-slide"></div>
+                        <div class="carousel__indicator"></div>
+                        <div class="carousel__indicator"></div>
+                    </div>
+                </div>
 
             </div>
             
@@ -790,6 +823,9 @@
 
                 <br>
 
+
+
+
                 <h3 class="footer__contact-us">
                     Contact us
                 </h3>
@@ -831,6 +867,8 @@
 
 
 
+
+
         <div class="cart">
             <h1 class="cart__label">
                 Orders
@@ -846,6 +884,12 @@
 
 
 
+
+        
+
+
+
+
         <div class="cart-interface">
             <div class="cart-interface-card">
                 <h1>
@@ -853,6 +897,15 @@
                 </h1>
                 <ul id="order-list">
                 </ul>
+                <div class="checkout-interface">
+                    <h2 class="total">
+                        Total: ₱
+                    </h2>
+                    <h2 id="sum-total-checkout">
+                        0
+                    </h2>
+                </div>
+                <a class="checkout-button" href="cart.html">Proceed to Checkout</a>
             </div>
         </div>
 
@@ -946,12 +999,26 @@
             </div>
         </div>
 
-        
+
+
+
 
         <script>
+
+            // CAROUSEL
+                    
+            const track = document.querySelector(".carousel__track");
+            const slides = Array.from(track.children);
+            const dotsNav = document.querySelector(".carousel__nav");
+            const dots = Array.from(dotsNav.children);
+            const leftCarousel = document.querySelector(".carousel__button--left");
+            const rightCarousel = document.querySelector(".carousel__button--right");
+            const slideWidth = slides[0].getBoundingClientRect().width;
+
             // Single Elements
             let valueInput = document.querySelector(".dishes__amount-value").value;
             let displayTotal = document.getElementById("sum-total");
+            let displayTotalCheckout = document.getElementById("sum-total-checkout");
             let sumTotal = 0;
             
             const subButton = document.querySelector(".dishes__order--sub");
@@ -981,7 +1048,92 @@
             const clearCartBtn = document.querySelector(".cart__clear-order");
             let orderList = document.getElementById("order-list");
             
-            
+                        // CAROUSEL
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.left = i * slideWidth + "px";
+            }
+
+            function getIndex(i) {
+                return Math.abs(i % slides.length);
+            }
+
+            function getPrevSlide(currentSlide) {
+                let i = 0;
+                for (; i < slides.length; i++) {
+                    if (slides[i] === currentSlide) {
+                        break;
+                    }
+                }
+                return getIndex(i + (slides.length - 1));
+            }
+
+            function getNextSlide(currentSlide) {
+                let i = 0;
+                for (; i < slides.length; i++) {
+                    if (slides[i] === currentSlide) {
+                        break;
+                    }
+                }
+                return getIndex(i + 1);
+            }
+
+            function getPrevDot(currentSlide) {
+                let i = 0;
+                for (; i < dots.length; i++) {
+                    if (dots[i] === currentSlide) {
+                        break;
+                    }
+                }
+                return getIndex(i + (dots.length - 1));
+            }
+
+            function getNextDot(currentSlide) {
+                let i = 0;
+                for (; i < dots.length; i++) {
+                    if (dots[i] === currentSlide) {
+                        break;
+                    }
+                }
+                return getIndex(i + 1);
+            }
+
+            leftCarousel.addEventListener("click", function () {
+                const currentSlide = track.querySelector(".current-slide");
+                const prevSlide = slides[getPrevSlide(currentSlide)];
+                const amountToMove = prevSlide.style.left;
+
+                const currentDot = dotsNav.querySelector(".current-slide");
+                const prevDot = dots[getPrevDot(currentDot)];
+
+                // move
+                track.style.transform = "translateX(-" + amountToMove + ")";
+                currentDot.style.background = "rgba(0, 0, 0, 0.3)";
+                prevDot.style.background = "rgba(0, 0, 0, 0.75)";
+
+                prevDot.classList.add("current-slide");
+                currentDot.classList.remove("current-slide");
+                prevSlide.classList.add("current-slide");
+                currentSlide.classList.remove("current-slide");
+            });
+
+            rightCarousel.addEventListener("click", function () {
+                const currentSlide = track.querySelector(".current-slide");
+                const nextSlide = slides[getNextSlide(currentSlide)];
+                const amountToMove = nextSlide.style.left;
+
+                const currentDot = dotsNav.querySelector(".current-slide");
+                const nextDot = dots[getNextDot(currentDot)];
+
+                // move
+                track.style.transform = "translateX(-" + amountToMove + ")";
+                currentDot.style.background = "rgba(0, 0, 0, 0.3)";
+                nextDot.style.background = "rgba(0, 0, 0, 0.75)";
+
+                nextDot.classList.add("current-slide");
+                currentDot.classList.remove("current-slide");
+                nextSlide.classList.add("current-slide");
+                currentSlide.classList.remove("current-slide");
+            });
             
             // ORDERING SYSTEM
 
@@ -1038,6 +1190,7 @@
                     cart.classList.add("has-order");
                     
                     displayTotal.innerText = sumTotal;
+                    displayTotalCheckout.innerText = sumTotal;
                     
                     currentValueInput.value = 0;       
                 } else {
@@ -1049,6 +1202,7 @@
                     cart.classList.add("has-order");
 
                     displayTotal.innerText = sumTotal;
+                    displayTotalCheckout.innerText = sumTotal;
 
                     currentValueInput.value = 0;       
                 }
@@ -1068,6 +1222,7 @@
 
                 sumTotal = 0;
                 displayTotal.innerText = sumTotal;
+                displayTotalCheckout.innerText = sumTotal;
 
                 cart.classList.remove("has-order");
             });
@@ -1094,14 +1249,19 @@
                         + '<h3 class="order__total">₱' + (currentCartQuantity[i] * currentCartPrices[i]) + '</h3>'
                         + '<input type="image" src="media/bin.png" class="order__remove" onclick="removeOrder(' + i + ')"></input>'
                         orderList.appendChild(li);
-                    }
-                    console.log(orderList.length)
-                };
+                }
+                console.log(orderList.length)
+            };
+
+            function sendOrdersToCheckout() {
+                
+            }
 
             function removeOrder(index) {
 
                 sumTotal -= (currentCartPrices[index] * currentCartQuantity[index])
                 displayTotal.innerText = sumTotal;
+                displayTotalCheckout.innerText = sumTotal;
 
                 currentCartMeals.splice(index, 1);
                 currentCartPrices.splice(index, 1);
