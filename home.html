@@ -1,93 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <title>Home</title>
-        <link rel="icon" type="image/x-icon" href="media/icon.ico">
-        <link rel="stylesheet" href="style.css">
-        <script src="app.js" defer></script>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
 
-    <!-- Header -->
+<head>
+    <title>Home</title>
+    <link rel="icon" type="image/x-icon" href="media/icon.ico">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<!-- Header -->
+
 <body class="store-body">
-<header class="header-class">
-    <img class="header__logo" src="media/icon.png" alt="Chef A Logo">
-    <img class="header__name" src="media/name.png" alt="Chef A">
+    <header class="header-class site-header">
+        <a class="header__brand" href="home.html" aria-label="Chef A home"><img class="header__logo"
+                src="media/icon.png" alt="Chef A logo"><img class="header__name" src="media/name.png" alt="Chef A"></a>
+        <nav class="header__navigation" aria-label="Main navigation">
+            <a class="header__home current-page" href="home.html">Home</a>
+            <a class="header__store " href="store.html">Order</a>
+            <a class="header__about-us " href="about.html">About Us</a>
+        </nav>
+        <div class="header__actions"><a class="header__cart-trigger" href="store.html#cart"
+                aria-label="Go to shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="10" cy="20" r="1.5" />
+                    <circle cx="18" cy="20" r="1.5" />
+                </svg></a><input type="image" id="accountBtn" src="media/account.jpg" class="header__account"
+                alt="Account"></div>
+    </header>
 
-    <div class="header__padding1"></div>
 
-    <a class="header__home" href="home.html">Home</a>
-    <a class="header__store" href="store.html">Store</a>
-    <a class="header__about-us" href="about.html">About Us</a>
+    <main class="home-main">
+        <section class="home-hero">
+            <!-- CAROUSEL -->
+            <div id="carousel" class="hero-carousel">
+                <button class="carousel__button carousel__button--left">&lt;</button>
 
-    <div class="header__padding2"></div>
-
-    <input type="image" id="accountBtn" src="media/account.jpg" class="header__account" alt="Account">
-</header>
-
-        <main class="home-main">
-            <section class="home-hero">
-                <!-- CAROUSEL -->
-                <div id="carousel" class="hero-carousel">
-                    <button class="carousel__button carousel__button--left">&lt;</button>
-
-                    <div class="carousel__track-container">
-                        <ul class="carousel__track">
-                            <li class="carousel__slide current-slide">
-                                <img class="carousel__image" src="media/6-nobg.png" alt="Chef A Special Dish 1">
-                            </li>
-                            <li class="carousel__slide">
-                                <img class="carousel__image" src="media/7-nobg.png" alt="Chef A Special Dish 2">
-                            </li>
-                            <li class="carousel__slide">
-                                <img class="carousel__image" src="media/8-nobg.png" alt="Chef A Special Dish 3">
-                            </li>
-                        </ul>
-                    </div>
-
-                    <button class="carousel__button carousel__button--right">&gt;</button>
-
-                    <div class="carousel__nav">
-                        <div class="carousel__indicator current-slide"></div>
-                        <div class="carousel__indicator"></div>
-                        <div class="carousel__indicator"></div>
-                    </div>
+                <div class="carousel__track-container">
+                    <ul class="carousel__track">
+                        <li class="carousel__slide current-slide">
+                            <img class="carousel__image" src="media/6-nobg.png" alt="Chef A Special Dish 1">
+                        </li>
+                        <li class="carousel__slide">
+                            <img class="carousel__image" src="media/7-nobg.png" alt="Chef A Special Dish 2">
+                        </li>
+                        <li class="carousel__slide">
+                            <img class="carousel__image" src="media/8-nobg.png" alt="Chef A Special Dish 3">
+                        </li>
+                    </ul>
                 </div>
 
-                <h1 class="hero-title">Chef A's Specials</h1>
-                <a href="store.html" class="hero-order-btn">Order Now</a>
-            </section>
+                <button class="carousel__button carousel__button--right">&gt;</button>
 
-            <section class="home-cards">
-                <div class="special-card">
-                    <img class="card-dish card-dish--tl" src="media/food-png/chicken-karaage.png" alt="Dish">
-                    <div class="special-card__content">
-                        <!-- Pagkain picture 1 -->
-                    </div>
-                    <img class="card-dish card-dish--br" src="media/food-png/sweet-and-sour-fish.png" alt="Dish">
+                <div class="carousel__nav">
+                    <div class="carousel__indicator current-slide"></div>
+                    <div class="carousel__indicator"></div>
+                    <div class="carousel__indicator"></div>
                 </div>
+            </div>
 
-                <div class="special-card">
-                    <img class="card-dish card-dish--tl" src="media/food-png/fish-tempura-with-rice.png" alt="Dish">
-                    <div class="special-card__content">
-                        <!-- Pagkain picture 2 -->
-                    </div>
-                    <img class="card-dish card-dish--br" src="media/food-png/pancit-canton.png" alt="Dish">
+            <h1 class="hero-title">Chef A's Specials</h1>
+            <a href="store.html" class="hero-order-btn">Order Now</a>
+        </section>
+
+        <section class="home-cards">
+            <div class="special-card">
+                <img class="card-dish card-dish--tl" src="media/food-png/chicken-karaage.png" alt="Dish">
+                <div class="special-card__content">
+                    <!-- Pagkain picture 1 -->
                 </div>
+                <img class="card-dish card-dish--br" src="media/food-png/sweet-and-sour-fish.png" alt="Dish">
+            </div>
 
-                <div class="special-card">
-                    <img class="card-dish card-dish--tl" src="media/food-png/bangus-ala-pobre.png" alt="Dish">
-                    <div class="special-card__content">
-                        <!-- Pagkain picture 3 dito lagay -->
-                    </div>
-                    <img class="card-dish card-dish--br" src="media/food-png/fish-tempura.png" alt="Dish">
+            <div class="special-card">
+                <img class="card-dish card-dish--tl" src="media/food-png/fish-tempura-with-rice.png" alt="Dish">
+                <div class="special-card__content">
+                    <!-- Pagkain picture 2 -->
                 </div>
-            </section>
-        </main>
+                <img class="card-dish card-dish--br" src="media/food-png/pancit-canton.png" alt="Dish">
+            </div>
 
-        <!-- Footer -->
-        <footer class="site-footer">
+            <div class="special-card">
+                <img class="card-dish card-dish--tl" src="media/food-png/bangus-ala-pobre.png" alt="Dish">
+                <div class="special-card__content">
+                    <!-- Pagkain picture 3 dito lagay -->
+                </div>
+                <img class="card-dish card-dish--br" src="media/food-png/fish-tempura.png" alt="Dish">
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
         <div class="site-footer__col">
             <h4>NAVIGATION</h4>
             <a href="store.html">Store</a>
@@ -124,7 +130,8 @@
 
         <div class="site-footer__col site-footer__location">
             <h4>LOCATION</h4>
-            <a class="site-footer__address" href="https://maps.app.goo.gl/qWa8F74htxB3aomB9" target="_blank" rel="noopener">
+            <a class="site-footer__address" href="https://maps.app.goo.gl/qWa8F74htxB3aomB9" target="_blank"
+                rel="noopener">
                 P. Parada St. Cor I. Asiñas St., Brgy. Sta. Lucia, San Juan City, Manila, Philippines, 1500
             </a>
             <a href="https://maps.app.goo.gl/qWa8F74htxB3aomB9" target="_blank" rel="noopener">
@@ -133,179 +140,182 @@
         </div>
     </footer>
 
-        <!-- Login/SignUp Popup Modal -->
-        <div id="authModal" class="auth_modal_display">
-            <div class="auth_modal_card">
-                <button id="closeAuthModal" class="auth_close_btn">x</button>
+    <!-- Login/SignUp Popup Modal -->
+    <div id="authModal" class="auth_modal_display">
+        <div class="auth_modal_card">
+            <button id="closeAuthModal" class="auth_close_btn">x</button>
 
-                <div class="auth_left_modal">
-                    <div class="image_box">
-                        <img src="media/logo.png" alt="Chef A Logo" class="ChefA_logo">
-                    </div>
-
-                    <div class="tagline">
-                        <span class="tagline-text">San Juan's Favorite Specials</span>
-                    </div>
-
-                    <h3 class="headline">Sign up today to order your first order!</h3>
-                    <p class="sub_headline">Save your delivery address, track orders, and unlock Chef A's special deals.</p>
+            <div class="auth_left_modal">
+                <div class="image_box">
+                    <img src="media/logo.png" alt="Chef A Logo" class="ChefA_logo">
                 </div>
 
-                <div class="auth_right_modal">
-                    <div id="authWelcomeView" class="auth_view active">
-                        <h2 class="auth_title">Welcome!</h2>
-                        <p class="auth_subtitle">Sign up or log in to continue!</p>
+                <div class="tagline">
+                    <span class="tagline-text">San Juan's Favorite Specials</span>
+                </div>
 
-                        <div class="auth_actions">
-                            <button type="button" id="showLoginBtn" class="btn_primary">Log in</button>
-                            <button type="button" id="showSignupBtn" class="btn_outline">Sign up</button>
+                <h3 class="headline">Sign up today to order your first order!</h3>
+                <p class="sub_headline">Save your delivery address, track orders, and unlock Chef A's special deals.</p>
+            </div>
+
+            <div class="auth_right_modal">
+                <div id="authWelcomeView" class="auth_view active">
+                    <h2 class="auth_title">Welcome!</h2>
+                    <p class="auth_subtitle">Sign up or log in to continue!</p>
+
+                    <div class="auth_actions">
+                        <button type="button" id="showLoginBtn" class="btn_primary">Log in</button>
+                        <button type="button" id="showSignupBtn" class="btn_outline">Sign up</button>
+                    </div>
+
+                    <p class="auth_terms">
+                        By signing up, you agree to our <a href="#">Terms and Conditions</a> and <a href="#">Privacy
+                            Policy</a>.
+                    </p>
+                </div>
+
+                <div id="authLoginView" class="auth_view">
+                    <button type="button" class="btn_back" data-target="authWelcomeView">&larr; Back</button>
+                    <h2 class="auth_title">Log in</h2>
+                    <p class="auth_subtitle">Enter your Chef A account details</p>
+
+                    <form id="loginForm" class="auth_form">
+                        <div class="input_group">
+                            <label for="loginEmail">Email address</label>
+                            <input type="email" id="loginEmail" placeholder="juandelacruz@gmail.com" required>
                         </div>
+                        <div class="input_group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn_primary">Log in</button>
+                    </form>
+                </div>
 
-                        <p class="auth_terms">
-                            By signing up, you agree to our <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>.
-                        </p>
-                    </div>
+                <div id="authSignupView" class="auth_view">
+                    <button type="button" class="btn_back" data-target="authWelcomeView">&larr; Back</button>
+                    <h2 class="auth_title">Create account</h2>
+                    <p class="auth_subtitle">Join Chef A to order faster</p>
 
-                    <div id="authLoginView" class="auth_view">
-                        <button type="button" class="btn_back" data-target="authWelcomeView">&larr; Back</button>
-                        <h2 class="auth_title">Log in</h2>
-                        <p class="auth_subtitle">Enter your Chef A account details</p>
-
-                        <form id="loginForm" class="auth_form">
-                            <div class="input_group">
-                                <label for="loginEmail">Email address</label>
-                                <input type="email" id="loginEmail" placeholder="juandelacruz@gmail.com" required>
-                            </div>
-                            <div class="input_group">
-                                <label for="loginPassword">Password</label>
-                                <input type="password" id="loginPassword" placeholder="Enter your password" required>
-                            </div>
-                            <button type="submit" class="btn_primary">Log in</button>
-                        </form>
-                    </div>
-
-                    <div id="authSignupView" class="auth_view">
-                        <button type="button" class="btn_back" data-target="authWelcomeView">&larr; Back</button>
-                        <h2 class="auth_title">Create account</h2>
-                        <p class="auth_subtitle">Join Chef A to order faster</p>
-
-                        <form id="signupForm" class="auth_form">
-                            <div class="input_group">
-                                <label for="signupName">Full name</label>
-                                <input type="text" id="signupName" placeholder="Juan dela Cruz" required>
-                            </div>
-                            <div class="input_group">
-                                <label for="signupEmail">Email address</label>
-                                <input type="email" id="signupEmail" placeholder="juandelacruz@gmail.com" required>
-                            </div>
-                            <div class="input_group">
-                                <label for="signupPassword">Password</label>
-                                <input type="password" id="signupPassword" placeholder="Create a password" minlength="6" required>
-                            </div>
-                            <button type="submit" class="btn_primary">Sign up</button>
-                        </form>
-                    </div>
+                    <form id="signupForm" class="auth_form">
+                        <div class="input_group">
+                            <label for="signupName">Full name</label>
+                            <input type="text" id="signupName" placeholder="Juan dela Cruz" required>
+                        </div>
+                        <div class="input_group">
+                            <label for="signupEmail">Email address</label>
+                            <input type="email" id="signupEmail" placeholder="juandelacruz@gmail.com" required>
+                        </div>
+                        <div class="input_group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" placeholder="Create a password" minlength="6"
+                                required>
+                        </div>
+                        <button type="submit" class="btn_primary">Sign up</button>
+                    </form>
                 </div>
             </div>
         </div>
+    </div>
 
-        <script>
-            (() => {
-                const track = document.querySelector(".carousel__track");
-                const slides = Array.from(track.children);
-                const dotsNav = document.querySelector(".carousel__nav");
-                const dots = Array.from(dotsNav.children);
-                const leftCarousel = document.querySelector(".carousel__button--left");
-                const rightCarousel = document.querySelector(".carousel__button--right");
-                const slideWidth = slides[0].getBoundingClientRect().width;
+    <script>
+        (() => {
+            const track = document.querySelector(".carousel__track");
+            const slides = Array.from(track.children);
+            const dotsNav = document.querySelector(".carousel__nav");
+            const dots = Array.from(dotsNav.children);
+            const leftCarousel = document.querySelector(".carousel__button--left");
+            const rightCarousel = document.querySelector(".carousel__button--right");
+            const slideWidth = slides[0].getBoundingClientRect().width;
 
-                // CAROUSEL
-                for (let i = 0; i < slides.length; i++) {
-                    slides[i].style.left = i * slideWidth + "px";
-                }
+            // CAROUSEL
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.left = i * slideWidth + "px";
+            }
 
-                function getIndex(i) {
-                    return Math.abs(i % slides.length);
-                }
+            function getIndex(i) {
+                return Math.abs(i % slides.length);
+            }
 
-                function getPrevSlide(currentSlide) {
-                    let i = 0;
-                    for (; i < slides.length; i++) {
-                        if (slides[i] === currentSlide) {
-                            break;
-                        }
+            function getPrevSlide(currentSlide) {
+                let i = 0;
+                for (; i < slides.length; i++) {
+                    if (slides[i] === currentSlide) {
+                        break;
                     }
-                    return getIndex(i + (slides.length - 1));
                 }
+                return getIndex(i + (slides.length - 1));
+            }
 
-                function getNextSlide(currentSlide) {
-                    let i = 0;
-                    for (; i < slides.length; i++) {
-                        if (slides[i] === currentSlide) {
-                            break;
-                        }
+            function getNextSlide(currentSlide) {
+                let i = 0;
+                for (; i < slides.length; i++) {
+                    if (slides[i] === currentSlide) {
+                        break;
                     }
-                    return getIndex(i + 1);
                 }
+                return getIndex(i + 1);
+            }
 
-                function getPrevDot(currentSlide) {
-                    let i = 0;
-                    for (; i < dots.length; i++) {
-                        if (dots[i] === currentSlide) {
-                            break;
-                        }
+            function getPrevDot(currentSlide) {
+                let i = 0;
+                for (; i < dots.length; i++) {
+                    if (dots[i] === currentSlide) {
+                        break;
                     }
-                    return getIndex(i + (dots.length - 1));
                 }
+                return getIndex(i + (dots.length - 1));
+            }
 
-                function getNextDot(currentSlide) {
-                    let i = 0;
-                    for (; i < dots.length; i++) {
-                        if (dots[i] === currentSlide) {
-                            break;
-                        }
+            function getNextDot(currentSlide) {
+                let i = 0;
+                for (; i < dots.length; i++) {
+                    if (dots[i] === currentSlide) {
+                        break;
                     }
-                    return getIndex(i + 1);
                 }
+                return getIndex(i + 1);
+            }
 
-                leftCarousel.addEventListener("click", function () {
-                    const currentSlide = track.querySelector(".current-slide");
-                    const prevSlide = slides[getPrevSlide(currentSlide)];
-                    const amountToMove = prevSlide.style.left;
+            leftCarousel.addEventListener("click", function () {
+                const currentSlide = track.querySelector(".current-slide");
+                const prevSlide = slides[getPrevSlide(currentSlide)];
+                const amountToMove = prevSlide.style.left;
 
-                    const currentDot = dotsNav.querySelector(".current-slide");
-                    const prevDot = dots[getPrevDot(currentDot)];
+                const currentDot = dotsNav.querySelector(".current-slide");
+                const prevDot = dots[getPrevDot(currentDot)];
 
-                    // move
-                    track.style.transform = "translateX(-" + amountToMove + ")";
-                    currentDot.style.background = "rgba(0, 0, 0, 0.3)";
-                    prevDot.style.background = "rgba(0, 0, 0, 0.75)";
+                // move
+                track.style.transform = "translateX(-" + amountToMove + ")";
+                currentDot.style.background = "rgba(0, 0, 0, 0.3)";
+                prevDot.style.background = "rgba(0, 0, 0, 0.75)";
 
-                    prevDot.classList.add("current-slide");
-                    currentDot.classList.remove("current-slide");
-                    prevSlide.classList.add("current-slide");
-                    currentSlide.classList.remove("current-slide");
-                });
+                prevDot.classList.add("current-slide");
+                currentDot.classList.remove("current-slide");
+                prevSlide.classList.add("current-slide");
+                currentSlide.classList.remove("current-slide");
+            });
 
-                rightCarousel.addEventListener("click", function () {
-                    const currentSlide = track.querySelector(".current-slide");
-                    const nextSlide = slides[getNextSlide(currentSlide)];
-                    const amountToMove = nextSlide.style.left;
+            rightCarousel.addEventListener("click", function () {
+                const currentSlide = track.querySelector(".current-slide");
+                const nextSlide = slides[getNextSlide(currentSlide)];
+                const amountToMove = nextSlide.style.left;
 
-                    const currentDot = dotsNav.querySelector(".current-slide");
-                    const nextDot = dots[getNextDot(currentDot)];
+                const currentDot = dotsNav.querySelector(".current-slide");
+                const nextDot = dots[getNextDot(currentDot)];
 
-                    // move
-                    track.style.transform = "translateX(-" + amountToMove + ")";
-                    currentDot.style.background = "rgba(0, 0, 0, 0.3)";
-                    nextDot.style.background = "rgba(0, 0, 0, 0.75)";
+                // move
+                track.style.transform = "translateX(-" + amountToMove + ")";
+                currentDot.style.background = "rgba(0, 0, 0, 0.3)";
+                nextDot.style.background = "rgba(0, 0, 0, 0.75)";
 
-                    nextDot.classList.add("current-slide");
-                    currentDot.classList.remove("current-slide");
-                    nextSlide.classList.add("current-slide");
-                    currentSlide.classList.remove("current-slide");
-                });
-            })();
-        </script>
-    </body>
+                nextDot.classList.add("current-slide");
+                currentDot.classList.remove("current-slide");
+                nextSlide.classList.add("current-slide");
+                currentSlide.classList.remove("current-slide");
+            });
+        })();
+    </script>
+</body>
+
 </html>
