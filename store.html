@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
@@ -7,34 +6,46 @@
     <link rel="icon" type="image/x-icon" href="media/icon.ico">
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
-    <style>
-        body {
-            background-image: linear-gradient(to bottom, white, #147636);
-        }
-    </style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 
-<body>
-    <header class="header-class">
-        <img class="header__logo" src="media/icon.png" alt="">
-        <img class="header__name" src="media/name.png" alt="">
-
-        <div class="header__padding1"></div>
-
-        <a class="header__home" href="home.html">Home</a>
-        <a class="header__store current-page" href="store.html">Store</a>
-        <a class="header__about-us" href="about.html">About Us</a>
-
-        <div class="header__padding2"></div>
-
-        <input type="image" id="accountBtn" src="media/account.jpg" class="header__account" alt="Account">
+<body class="store-body">
+    <header class="header-class site-header">
+        <a class="header__brand" href="home.html" aria-label="Chef A home"><img class="header__logo"
+                src="media/icon.png" alt="Chef A logo"><img class="header__name" src="media/name.png" alt="Chef A"></a>
+        <nav class="header__navigation" aria-label="Main navigation">
+            <a class="header__home current-page" href="home.html">Home</a>
+            <a class="header__store " href="store.html">Order</a>
+            <a class="header__about-us " href="about.html">About Us</a>
+        </nav>
+        <div class="header__actions"><a class="header__cart-trigger" href="store.html#cart"
+                aria-label="Go to shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="10" cy="20" r="1.5" />
+                    <circle cx="18" cy="20" r="1.5" />
+                </svg></a><input type="image" id="accountBtn" src="media/account.jpg" class="header__account"
+                alt="Account"></div>
     </header>
+
 
     <div class="dishes">
         <div class="dishes__ad">
-
+            <section class="store-hero">
+                <h1 class="store-hero__title">Chef A&#8217;s Specials</h1>
+                <div class="store-hero__dishes">
+                    <div class="store-hero__dish store-hero__dish--side">
+                        <img src="media/food-png/beef-and-mushroom.png" alt="Beef &amp; Mushroom">
+                    </div>
+                    <div class="store-hero__dish store-hero__dish--center">
+                        <img src="media/food-png/roastbeef.png" alt="Roastbeef">
+                    </div>
+                    <div class="store-hero__dish store-hero__dish--side">
+                        <img src="media/food-png/bacon-mac-and-cheese.png" alt="Bacon Mac &amp; Cheese">
+                    </div>
+                </div>
+            </section>
         </div>
 
         <div class="dishes barkada-bites">
@@ -102,7 +113,6 @@
                     </div>
                     <button class="dishes__add-to-cart">Add to cart</button>
                 </div>
-
 
                 <div class="dishes__dish">
                     <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
@@ -259,7 +269,6 @@
                     </div>
                     <button class="dishes__add-to-cart">Add to cart</button>
                 </div>
-
             </div>
         </div>
 
@@ -269,7 +278,6 @@
             </section>
 
             <div class="dishes__list">
-
                 <div class="dishes__dish">
                     <img class="dishes__media" src="media/food-png/chicken-karaage.png" alt="">
                     <h3 class="dishes__name">Chicken Karaage</h3>
@@ -425,7 +433,6 @@
                     </div>
                     <button class="dishes__add-to-cart">Add to cart</button>
                 </div>
-
             </div>
         </div>
 
@@ -435,7 +442,6 @@
             </section>
 
             <div class="dishes__list">
-
                 <div class="dishes__dish">
                     <img class="dishes__media" src="media/food-png/bacon-mac-and-cheese.png" alt="">
                     <h3 class="dishes__name">Bacon Mac & Cheese</h3>
@@ -531,7 +537,6 @@
                     </div>
                     <button class="dishes__add-to-cart">Add to cart</button>
                 </div>
-
             </div>
         </div>
 
@@ -541,7 +546,6 @@
             </section>
 
             <div class="dishes__list">
-
                 <div class="dishes__dish">
                     <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
                     <h3 class="dishes__name">Chopsuey</h3>
@@ -637,7 +641,6 @@
                     </div>
                     <button class="dishes__add-to-cart">Add to cart</button>
                 </div>
-
             </div>
         </div>
 
@@ -647,7 +650,6 @@
             </section>
 
             <div class="dishes__list">
-
                 <div class="dishes__dish">
                     <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
                     <h3 class="dishes__name">Home Made Gulaman</h3>
@@ -744,7 +746,6 @@
                     <button class="dishes__add-to-cart">Add to cart</button>
                 </div>
 
-
                 <div class="dishes__dish">
                     <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
                     <h3 class="dishes__name">Tartar Sauce Dip</h3>
@@ -756,7 +757,6 @@
                     </div>
                     <button class="dishes__add-to-cart">Add to cart</button>
                 </div>
-
 
                 <div class="dishes__dish">
                     <img class="dishes__media" src="media/food-png/placeholder.png" alt="">
@@ -773,68 +773,52 @@
         </div>
     </div>
 
-    <footer>
-        <div class="footer__contacts">
-            <h3 class="footer__follow-us">
-                Follow us
-            </h3>
-            <ul>
-                <li>
-                    <a class="footer__fb-link" href="https://www.facebook.com/ChefAfoodtrays" target="_blank"
-                        rel="noopener">
-                        Facebook page: <img class="footer__link-pic" src="media/facebook.png" alt="">
-                    </a>
-                </li>
-                <li>
-                    <a class="footer__ig-link" href="https://www.instagram.com/chefa.beam" target="_blank"
-                        rel="noopener">
-                        Instagram page: <img class="footer__link-pic" src="media/instagram.png" alt="">
-                    </a>
-                </li>
-            </ul>
+    <footer class="site-footer">
+        <div class="site-footer__col">
+            <h4>NAVIGATION</h4>
+            <a href="store.html">Store</a>
+            <a href="about.html">About Us</a>
 
-            <br>
+            <h4 class="footer-spacer">FOLLOW US ON</h4>
+            <div class="site-footer__socials">
+                <a href="https://www.facebook.com/ChefAfoodtrays" target="_blank" rel="noopener" title="Facebook">
+                    <img src="media/facebook.png" alt="Facebook">
+                </a>
+                <a href="#" target="_blank" rel="noopener" title="X">
+                    <span class="social-x-icon">&#120143;</span>
+                </a>
+                <a href="https://www.instagram.com/chefa.beam" target="_blank" rel="noopener" title="Instagram">
+                    <img src="media/instagram.png" alt="Instagram">
+                </a>
+            </div>
+        </div>
 
-            <h3 class="footer__contact-us">
-                Contact us
-            </h3>
-            <ul>
-                <li>
-                    <h4 class="footer__contact-no">
-                        Contact No.: <span>+63 916 427 5197</span>
-                    </h4>
-                </li>
-                <li>
-                    <h4 class="footer__email">
-                        Email: <span>chefa@gmail.com</span>
-                    </h4>
-                </li>
-            </ul>
+        <div class="site-footer__col">
+            <h4>CONTACT US</h4>
+            <p>+63 916 427 5197</p>
+            <p>chefa@gmail.com</p>
+
+            <h4 class="footer-spacer">OWNER</h4>
+            <p>Chef A</p>
         </div>
-        <div class="footer__brand">
-            <img class="footer__logo" src="media/icon.png" alt="">
-            <img class="footer__name" src="media/name-no-bg.png" alt="">
-            &copy; 2026
+
+        <div class="site-footer__brand">
+            <img class="site-footer__logo" src="media/icon.png" alt="Chef A Logo">
+            <img class="site-footer__name" src="media/name-no-bg.png" alt="Chef A">
+            <p class="site-footer__copy">&copy; 2026. All Rights Reserved.</p>
         </div>
-        <div class="footer__nav">
-            <h3 class="footer__visit">
-                Visit Us
-            </h3>
-            <br>
+
+        <div class="site-footer__col site-footer__location">
+            <h4>LOCATION</h4>
+            <a class="site-footer__address" href="https://maps.app.goo.gl/qWa8F74htxB3aomB9" target="_blank"
+                rel="noopener">
+                P. Parada St. Cor I. Asiñas St., Brgy. Sta. Lucia, San Juan City, Manila, Philippines, 1500
+            </a>
             <a href="https://maps.app.goo.gl/qWa8F74htxB3aomB9" target="_blank" rel="noopener">
-                <img class="footer__map" src="media/map.png" alt="">
+                <img class="site-footer__map" src="media/map.png" alt="Chef A Location Map">
             </a>
         </div>
     </footer>
-
-
-
-
-
-
-
-
-
 
     <div class="cart">
         <h1 class="cart__label">
@@ -849,8 +833,6 @@
         </div>
     </div>
 
-
-
     <div class="cart-interface">
         <div class="cart-interface-card">
             <h1>
@@ -860,14 +842,6 @@
             </ul>
         </div>
     </div>
-
-
-
-
-
-
-
-
 
     <!-- Login/SignUp Popup Modal -->
     <div id="authModal" class="auth_modal_display">
@@ -890,7 +864,6 @@
 
             <!-- Right Side of Modal -->
             <div class="auth_right_modal">
-
                 <!-- Welcome View -->
                 <div id="authWelcomeView" class="auth_view active">
                     <h2 class="auth_title">Welcome!</h2>
@@ -953,8 +926,6 @@
         </div>
     </div>
 
-
-
     <script>
         // Single Elements
         let displayTotal = document.getElementById("sum-total");
@@ -1002,10 +973,53 @@
         function syncCartStorage() {
             const cartData = currentCartMeals.map((name, i) => ({
                 name,
-                quantity: currentCartQuantity[i]
+                price: currentCartPrices[i],
+                quantity: currentCartQuantity[i],
+                image: imageList[i]
             }));
             localStorage.setItem("cart", JSON.stringify(cartData));
         }
+
+        function loadCartFromStorage() {
+            const saved = JSON.parse(localStorage.getItem("cart") || "[]");
+            currentCartMeals = [];
+            currentCartPrices = [];
+            currentCartQuantity = [];
+            imageList = [];
+            sumTotal = 0;
+
+            saved.forEach((item) => {
+                const price = Number(item.price) || 0;
+                const qty = Number(item.quantity) || 0;
+                if (qty <= 0) return;
+
+                currentCartMeals.push(item.name);
+                currentCartPrices.push(price);
+                currentCartQuantity.push(qty);
+                imageList.push(item.image || "media/food-png/placeholder.png");
+                sumTotal += price * qty;
+            });
+
+            displayTotal.innerText = sumTotal;
+            if (currentCartMeals.length > 0) {
+                cart.classList.add("has-order");
+            } else {
+                cart.classList.remove("has-order");
+            }
+        }
+
+        // Restore existing cart when returning from cart.html
+        loadCartFromStorage();
+
+        // Keep store page synced if cart is cleared on checkout in another tab
+        window.addEventListener("storage", (e) => {
+            if (e.key === "cart") {
+                loadCartFromStorage();
+                if (cartInterface.classList.contains("is-open")) {
+                    renderOrders();
+                }
+            }
+        });
 
         function subQuantity(groupInDish) {
             let currentValueInput = document.querySelector(groupInDish);
@@ -1026,8 +1040,8 @@
         }
 
         function addToCartFunction(dish, price, groupInDish, image) {
-            const dishName = document.querySelector(dish).innerHTML;
-            const dishPrice = Number(document.querySelector(price).innerHTML);
+            const dishName = document.querySelector(dish).textContent.trim();
+            const dishPrice = Number(document.querySelector(price).textContent);
             const currentValueInput = document.querySelector(groupInDish);
             const qty = Number(currentValueInput.value);
 
@@ -1040,7 +1054,9 @@
             sumTotal += qty * dishPrice;
 
             if (currentCartMeals.includes(dishName)) {
-                currentCartQuantity[currentCartMeals.indexOf(dishName)] += qty;
+                const idx = currentCartMeals.indexOf(dishName);
+                currentCartQuantity[idx] += qty;
+                currentCartPrices[idx] = dishPrice;
             } else {
                 currentCartMeals.push(dishName);
                 currentCartPrices.push(dishPrice);
